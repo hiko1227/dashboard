@@ -256,4 +256,541 @@
             font-weight: 600;
         }
         .fc-icon {
-            width: 5
+            width: 54px;
+            height: 54px;
+            margin: 4px 0;
+        }
+        .fc-temp {
+            font-size: 1.35rem;
+            font-weight: 900;
+            color: var(--accent-yellow);
+        }
+        body.light-mode .fc-temp {
+            color: #0f172a;
+        }
+        .fc-psr {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+            background: rgba(96, 165, 250, 0.12);
+            padding: 2px 8px;
+            border-radius: 6px;
+        }
+
+        @media (max-width: 750px) { 
+            body { height: auto; overflow: auto; }
+            .main-grid { grid-template-columns: 1fr; grid-template-rows: auto; } 
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-grid">
+        <!-- 左上：日期、農曆與大時鐘 -->
+        <div class="panel panel-top-left">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div style="display: flex; align-items: baseline; gap: 12px;">
+                    <span class="date-part" id="date-part" style="font-size: 1.5rem; font-weight: 800;">--</span>
+                    <span class="weekday-part" id="weekday-part" style="font-size: 1.5rem; font-weight: 800; color: var(--accent-blue);">--</span>
+                </div>
+                <button class="theme-toggle-btn" onclick="toggleTheme()" title="切換 Light / Dark 模式">🌓</button>
+            </div>
+
+            <div id="lunar-info" style="font-size: 1.15rem; color: var(--accent-purple); font-weight: bold; text-align: center; background: var(--box-bg); padding: 8px 12px; border-radius: 10px; border: 1px solid var(--border-color);">
+                載入農曆中...
+            </div>
+            
+            <div style="text-align: center;">
+                <div style="display: flex; align-items: baseline; justify-content: center; gap: 10px;">
+                    <span class="clock" id="clock">00:00:00</span>
+                    <span class="ampm" id="ampm">--</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 右上：寶寶圖片對話助手 + 今日天氣與假期倒數 -->
+        <div class="panel">
+            <!-- 🐾 寶寶小助手區塊 -->
+            <div class="bobo-widget" onclick="triggerBoboSpeech(true)">
+                <div class="bobo-avatar-container">
+                    <img id="bobo-avatar" class="bobo-avatar-img" src="" alt="寶寶">
+                </div>
+                <div class="bobo-dialog" id="bobo-speech-text">寶寶正在幫你監看中...</div>
+            </div>
+
+            <div class="wx-box">
+                <div style="display: flex; align-items: center; gap: 14px;">
+                    <img id="wx-icon-img" src="" alt="天氣圖示" style="width: 62px; height: 62px; display: none;" onerror="this.style.display='none'">
+                    <div>
+                        <div style="display: flex; align-items: baseline; gap: 8px;">
+                            <span class="wx-temp" id="current-temp">--°C</span>
+                        </div>
+                        <div style="font-size: 1.2rem; font-weight: bold; margin-top: 4px; display: flex; gap: 10px; align-items: center;">
+                            <span style="color: var(--accent-blue);">濕度: <span id="current-humidity">--%</span></span>
+                            <span style="color: var(--sub-text);">|</span>
+                            <span style="color: var(--accent-green);">降雨: <span id="wx-rain">--</span></span>
+                        </div>
+                    </div>
+                </div>
+                <div style="text-align: right; font-size: 1.2rem; font-weight: bold; background: var(--box-bg); padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border-color);">
+                    <div style="color: var(--accent-orange);">最高: <span id="wx-max">--°C</span></div>
+                    <div style="color: var(--accent-blue); margin-top: 4px;">最低: <span id="wx-min">--°C</span></div>
+                </div>
+            </div>
+            
+            <div id="weather-warning-box" class="warning-container" style="display: none;"></div>
+            
+            <div id="holiday-countdown" style="background: var(--box-bg); padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border-color);">
+                <span style="font-size: 1.05rem; color: var(--sub-text);">計算假期中...</span>
+            </div>
+        </div>
+
+        <!-- 左下：港鐵恆安站 -->
+        <div class="panel">
+            <div class="section-header">
+                <span>🚆 港鐵恆安站 實時班次</span>
+            </div>
+            <div class="transit-container" id="mtr-eta-list">
+                <div style="color: var(--sub-text); text-align: center; padding: 10px; font-size: 1.1rem;">載入港鐵實時資料中...</div>
+            </div>
+        </div>
+
+        <!-- 右下：未來 3 天天氣預報 -->
+        <div class="panel">
+            <div class="section-header">
+                <span>🌤️ 未來 3 天天氣預報</span>
+                <span id="wx-update-time" style="font-size: 0.85rem; color: var(--sub-text); font-weight: normal;"></span>
+            </div>
+            <div class="forecast-grid-3" id="forecast-3day-list">
+                <div class="forecast-card"><span style="color: var(--sub-text);">載入預報中...</span></div>
+                <div class="forecast-card"><span style="color: var(--sub-text);">載入預報中...</span></div>
+                <div class="forecast-card"><span style="color: var(--sub-text);">載入預報中...</span></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function loadSmartImage(imgElement, baseName) {
+            var extensions = ['.jpeg', '.jpg', '.png', '.webp', '.JPEG', '.JPG', '.PNG'];
+            var extIndex = 0;
+
+            function tryNext() {
+                if (extIndex < extensions.length) {
+                    var currentExt = extensions[extIndex++];
+                    imgElement.src = './' + baseName + currentExt;
+                } else {
+                    imgElement.onerror = null;
+                    imgElement.parentNode.innerHTML = '<span style="font-size: 2.2rem; line-height: 1;">🐱</span>';
+                }
+            }
+
+            imgElement.onerror = tryNext;
+            tryNext();
+        }
+
+        var boboQuotes = {
+            morning: [
+                { text: "早晨呀！記得飲水同食早餐！", img: "bobo_happy" },
+                { text: "今日又係充滿活力嘅一日呀~", img: "bobo_curious" },
+                { text: "寶寶醒咗啦，加油！", img: "bobo_playful" }
+            ],
+            afternoon: [
+                { text: "下午茶時間到了！有冇罐罐份？", img: "bobo_love" },
+                { text: "坐得太久要伸個懶腰喵~", img: "bobo_cozy" },
+                { text: "寶寶喺度同你一齊睇住 Dashboard！", img: "bobo_curious" }
+            ],
+            night: [
+                { text: "今晚早啲休息，唔好太遲睡~", img: "bobo_cozy" },
+                { text: "聽日又係新嘅一日，今晚食咩好？", img: "bobo_shy" },
+                { text: "今日辛苦啦，伸個懶腰睡覺~", img: "bobo_happy" }
+            ],
+            interactive: [
+                { text: "按我有罐罐食嗎？喵！", img: "bobo_love" },
+                { text: "寶寶監測中：一切運作正常！", img: "bobo_curious" },
+                { text: "害羞~ 不要一直點我啦！", img: "bobo_shy" },
+                { text: "出門前記得望下未來幾日天氣呀~", img: "bobo_playful" },
+                { text: "最喜歡陪住你啦！", img: "bobo_happy" },
+                { text: "好舒服，想睡個小覺~", img: "bobo_cozy" }
+            ]
+        };
+
+        function triggerBoboSpeech(isClick) {
+            var hour = new Date().getHours();
+            var pool = [];
+
+            if (isClick) {
+                pool = boboQuotes.interactive;
+            } else {
+                if (hour >= 5 && hour < 12) pool = boboQuotes.morning;
+                else if (hour >= 12 && hour < 18) pool = boboQuotes.afternoon;
+                else pool = boboQuotes.night;
+            }
+
+            var item = pool[Math.floor(Math.random() * pool.length)];
+            var textEl = document.getElementById('bobo-speech-text');
+            var imgEl = document.getElementById('bobo-avatar');
+
+            if (textEl) textEl.textContent = item.text;
+            if (imgEl && item.img) loadSmartImage(imgEl, item.img);
+        }
+
+        function toggleTheme() {
+            var body = document.body;
+            if (body.classList.contains('light-mode')) {
+                body.classList.remove('light-mode');
+                localStorage.setItem('theme_mode', 'dark');
+            } else {
+                body.classList.add('light-mode');
+                localStorage.setItem('theme_mode', 'light');
+            }
+        }
+
+        var savedTheme = localStorage.getItem('theme_mode');
+        if (savedTheme === 'light') document.body.classList.add('light-mode');
+
+        function updateTime() {
+            var now = new Date();
+            var hours = now.getHours();
+            var minutes = String(now.getMinutes()).padStart(2, '0');
+            var seconds = String(now.getSeconds()).padStart(2, '0');
+            var ampm = hours >= 12 ? 'PM' : 'AM';
+            hours = hours % 12; hours = hours ? hours : 12;
+            var hoursStr = String(hours).padStart(2, '0');
+
+            document.getElementById('clock').textContent = hoursStr + ':' + minutes + ':' + seconds;
+            document.getElementById('ampm').textContent = ampm;
+            document.getElementById('date-part').textContent = now.toLocaleDateString('zh-HK', {month:'long', day:'numeric'});
+            document.getElementById('weekday-part').textContent = now.toLocaleDateString('zh-HK', {weekday:'long'});
+
+            try {
+                if (typeof Solar !== 'undefined') {
+                    var solar = Solar.fromDate(now);
+                    var lunar = solar.getLunar();
+                    var gzYear = lunar.getYearInGanZhi();
+                    var shengXiao = lunar.getYearShengXiao();
+                    var lunarMonth = lunar.getMonthInChinese();
+                    var lunarDay = lunar.getDayInChinese();
+                    
+                    var jieQi = lunar.getJieQi();
+                    if (!jieQi) {
+                        var prevJieQi = lunar.getPrevJieQi(true); 
+                        if (prevJieQi) jieQi = prevJieQi.getName();
+                    }
+
+                    var lunarText = gzYear + ', ' + shengXiao + '年' + lunarMonth + '月' + lunarDay + ' | 節氣: ' + (jieQi || '--');
+                    document.getElementById('lunar-info').textContent = lunarText;
+                }
+            } catch (e) {}
+        }
+
+        function updateHolidayCountdown() {
+            var today = new Date();
+            today.setHours(0, 0, 0, 0);
+            
+            var holidays = [
+                { name: "聖誕節", date: "2026-12-25" },
+                { name: "聖誕節後第一個周日", date: "2026-12-26" },
+                { name: "元旦", date: "2027-01-01" },
+                { name: "農曆年初一", date: "2027-02-06" },
+                { name: "農曆年初三", date: "2027-02-08" },
+                { name: "農曆年初四", date: "2027-02-09" },
+                { name: "耶穌受難節", date: "2027-03-26" },
+                { name: "復活節星期一", date: "2027-03-29" },
+                { name: "清明節", date: "2027-04-05" }
+            ];
+
+            var upcoming = [];
+            for (var i = 0; i < holidays.length; i++) {
+                var h = holidays[i];
+                var parts = h.date.split('-');
+                var hDate = new Date(parts[0], parts[1] - 1, parts[2]);
+                hDate.setHours(0, 0, 0, 0);
+                var diffDays = Math.ceil((hDate - today) / (1000 * 60 * 60 * 24));
+                if (diffDays >= 0) {
+                    upcoming.push({ name: h.name, diffDays: diffDays });
+                }
+            }
+            upcoming.sort(function(a, b) { return a.diffDays - b.diffDays; });
+
+            var el = document.getElementById('holiday-countdown');
+            if (upcoming.length > 0) {
+                var next = upcoming[0];
+                var timeText = next.diffDays === 0 ? '就是今天！' : next.diffDays + ' 日後';
+                el.innerHTML = 
+                    '<div style="display: flex; justify-content: space-between; align-items: center;">' +
+                        '<span style="font-size: 1.15rem; color: var(--sub-text);">最近假期: <span style="color: var(--accent-blue); font-weight: bold;">' + next.name + '</span></span>' +
+                        '<span style="font-size: 1.3rem; font-weight: 800; color: var(--accent-yellow);">' + timeText + '</span>' +
+                    '</div>';
+            }
+        }
+
+        // 🌤️ 徹底相容舊款 Tablet 瀏覽器的天氣抓取函式
+        function fetchWeather() {
+            var cacheBuster = '&_t=' + new Date().getTime();
+
+            // 1. 實時氣溫與濕度 (rhrread)
+            fetch('https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=rhrread&lang=tc' + cacheBuster)
+                .then(function(res) { return res.json(); })
+                .then(function(tempData) {
+                    if (tempData && tempData.temperature && tempData.temperature.data && tempData.temperature.data.length > 0) {
+                        var tList = tempData.temperature.data;
+                        var targetTemp = null;
+                        for (var i = 0; i < tList.length; i++) {
+                            if (tList[i].place === "沙田") { targetTemp = tList[i]; break; }
+                        }
+                        if (!targetTemp) {
+                            for (var j = 0; j < tList.length; j++) {
+                                if (tList[j].place === "香港天文台") { targetTemp = tList[j]; break; }
+                            }
+                        }
+                        if (!targetTemp) targetTemp = tList[0];
+                        if (targetTemp && targetTemp.value !== undefined) {
+                            document.getElementById('current-temp').textContent = targetTemp.value + '°C';
+                        }
+                    }
+
+                    if (tempData && tempData.humidity && tempData.humidity.data && tempData.humidity.data.length > 0) {
+                        var hList = tempData.humidity.data;
+                        var targetHumid = hList[0];
+                        if (targetHumid && targetHumid.value !== undefined) {
+                            document.getElementById('current-humidity').textContent = targetHumid.value + '%';
+                        }
+                    }
+
+                    if (tempData && tempData.icon && tempData.icon.length > 0) {
+                        var iconCode = tempData.icon[0];
+                        var iconImg = document.getElementById('wx-icon-img');
+                        iconImg.src = 'https://www.hko.gov.hk/images/wxicon/pic' + iconCode + '.png';
+                        iconImg.style.display = 'block';
+                    }
+                })
+                .catch(function(err) { console.log("rhrread error:", err); });
+
+            // 2. 九天預報 (fnd) -> 同時更新「今日高低溫」及「未來 3 天天氣預報」
+            fetch('https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=fnd&lang=tc' + cacheBuster)
+                .then(function(res) { return res.json(); })
+                .then(function(fData) {
+                    if (fData && fData.weatherForecast && fData.weatherForecast.length > 0) {
+                        var fcList = fData.weatherForecast;
+                        
+                        // 取得香港今日 YYYYMMDD
+                        var now = new Date();
+                        var yyyy = now.getFullYear();
+                        var mm = String(now.getMonth() + 1).padStart(2, '0');
+                        var dd = String(now.getDate()).padStart(2, '0');
+                        var todayStr = '' + yyyy + mm + dd;
+
+                        var todayIdx = 0;
+                        for (var i = 0; i < fcList.length; i++) {
+                            if (fcList[i].forecastDate === todayStr) {
+                                todayIdx = i;
+                                break;
+                            }
+                        }
+
+                        var todayFc = fcList[todayIdx];
+                        if (todayFc) {
+                            if (todayFc.forecastMaxtemp && todayFc.forecastMaxtemp.value !== undefined) {
+                                document.getElementById('wx-max').textContent = todayFc.forecastMaxtemp.value + '°C';
+                            }
+                            if (todayFc.forecastMintemp && todayFc.forecastMintemp.value !== undefined) {
+                                document.getElementById('wx-min').textContent = todayFc.forecastMintemp.value + '°C';
+                            }
+                            if (todayFc.PSR) {
+                                document.getElementById('wx-rain').textContent = todayFc.PSR;
+                            }
+                        }
+
+                        // 渲染未來 3 天天氣預報 (由明日開始取 3 日)
+                        var next3Html = '';
+                        var startIdx = (fcList[todayIdx].forecastDate === todayStr) ? todayIdx + 1 : 0;
+                        for (var k = 0; k < 3; k++) {
+                            var dayItem = fcList[startIdx + k];
+                            if (dayItem) {
+                                var dStr = dayItem.forecastDate || '';
+                                var dateLabel = dStr.length === 8 ? (parseInt(dStr.slice(4,6), 10) + '/' + parseInt(dStr.slice(6,8), 10)) : '';
+                                var weekLabel = dayItem.week || '';
+                                var minT = (dayItem.forecastMintemp && dayItem.forecastMintemp.value !== undefined) ? dayItem.forecastMintemp.value : '--';
+                                var maxT = (dayItem.forecastMaxtemp && dayItem.forecastMaxtemp.value !== undefined) ? dayItem.forecastMaxtemp.value : '--';
+                                var iconId = dayItem.ForecastIcon || 50;
+                                var psrText = dayItem.PSR ? ('降雨: ' + dayItem.PSR) : '';
+
+                                next3Html += 
+                                    '<div class="forecast-card">' +
+                                        '<div>' +
+                                            '<div class="fc-day">' + weekLabel + '</div>' +
+                                            '<div class="fc-date">' + dateLabel + '</div>' +
+                                        '</div>' +
+                                        '<img class="fc-icon" src="https://www.hko.gov.hk/images/wxicon/pic' + iconId + '.png" alt="天氣">' +
+                                        '<div class="fc-temp">' + minT + '° - ' + maxT + '°</div>' +
+                                        (psrText ? '<div class="fc-psr">' + psrText + '</div>' : '') +
+                                    '</div>';
+                            }
+                        }
+                        if (next3Html) {
+                            document.getElementById('forecast-3day-list').innerHTML = next3Html;
+                        }
+
+                        var updEl = document.getElementById('wx-update-time');
+                        if (updEl) {
+                            var h = String(now.getHours()).padStart(2, '0');
+                            var m = String(now.getMinutes()).padStart(2, '0');
+                            updEl.textContent = '更新: ' + h + ':' + m;
+                        }
+                    }
+                })
+                .catch(function(err) { console.log("fnd error:", err); });
+
+            fetchWeatherWarnings();
+        }
+
+        function fetchWeatherWarnings() {
+            var warningBox = document.getElementById('weather-warning-box');
+            var cacheBuster = '&_t=' + new Date().getTime();
+
+            fetch('https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=warnsum&lang=tc' + cacheBuster)
+                .then(function(res) { return res.json(); })
+                .then(function(data) {
+                    var warningList = [];
+                    if (data && data.WTyphoon) {
+                        warningList.push({
+                            code: data.WTyphoon.code,
+                            name: data.WTyphoon.name || '熱帶氣旋警告信號'
+                        });
+                    }
+                    if (data) {
+                        for (var key in data) {
+                            if (key !== 'WTyphoon' && data[key] && typeof data[key] === 'object') {
+                                var item = data[key];
+                                if (item.name || item.code) {
+                                    warningList.push(item);
+                                }
+                            }
+                        }
+                    }
+                    renderWarnings(warningList);
+                })
+                .catch(function() {
+                    warningBox.style.display = 'none';
+                });
+        }
+
+        function renderWarnings(warningList) {
+            var warningBox = document.getElementById('weather-warning-box');
+            if (!warningList || warningList.length === 0) {
+                warningBox.style.display = 'none';
+                return;
+            }
+
+            var warningHtml = '';
+            for (var i = 0; i < warningList.length; i++) {
+                var item = warningList[i];
+                var code = (item.code || '').toUpperCase();
+                var nameText = item.name || '';
+                var styleClass = '';
+                var displayName = nameText;
+
+                if (code === 'TC1' || nameText.indexOf('一號') !== -1 || nameText.indexOf('1號') !== -1 || nameText.indexOf('戒備') !== -1 || nameText.indexOf('黃色暴雨') !== -1) {
+                    styleClass = 'warning-yellow';
+                    if (code === 'TC1' && nameText.indexOf('一號') === -1) displayName = '一號戒備信號';
+                } 
+                else if (code === 'TC3' || nameText.indexOf('三號') !== -1 || nameText.indexOf('3號') !== -1 || nameText.indexOf('強風') !== -1 || nameText.indexOf('紅色暴雨') !== -1) {
+                    styleClass = 'warning-red';
+                    if (code === 'TC3' && nameText.indexOf('三號') === -1) displayName = '三號強風信號';
+                } 
+                else if (code.indexOf('TC8') === 0 || code === 'TC9' || code === 'TC10' || nameText.indexOf('八號') !== -1 || nameText.indexOf('九號') !== -1 || nameText.indexOf('十號') !== -1 || nameText.indexOf('黑色暴雨') !== -1) {
+                    styleClass = 'warning-black';
+                    if (code.indexOf('TC8') === 0 && nameText.indexOf('八號') === -1) displayName = '八號烈風或暴風信號';
+                    if (code === 'TC9') displayName = '九號烈風或暴風風力增強信號';
+                    if (code === 'TC10') displayName = '十號颶風信號';
+                }
+
+                var icon = '⚠️';
+                if (code.indexOf('TC') === 0 || displayName.indexOf('信號') !== -1 || displayName.indexOf('風球') !== -1 || displayName.indexOf('戒備') !== -1) icon = '🌀';
+                if (displayName.indexOf('暴雨') !== -1) icon = '🌧️';
+
+                warningHtml += '<span class="warning-badge ' + styleClass + '">' + icon + ' ' + displayName + '</span>';
+            }
+
+            warningBox.innerHTML = warningHtml;
+            warningBox.style.display = warningHtml ? 'flex' : 'none';
+        }
+
+        function fetchMTR() {
+            var container = document.getElementById('mtr-eta-list');
+            fetch('https://rt.data.gov.hk/v1/transport/mtr/getSchedule.php?line=TML&sta=HEO')
+                .then(function(res) { return res.json(); })
+                .then(function(json) {
+                    if (json && json.status === 1 && json.data) {
+                        var stationData = json.data['TML-HEO'];
+                        if (!stationData) {
+                            container.innerHTML = '<div style="color: var(--sub-text); text-align: center; padding: 10px;">暫無列車資料</div>';
+                            return;
+                        }
+
+                        var destMap = { 'WKS': '烏溪沙', 'MOS': '馬鞍山', 'TUM': '屯門', 'HUH': '紅磡', 'ETS': '尖東', 'KAT': '啟德', 'DIH': '鑽石山' };
+                        var allTrains = [];
+                        
+                        var downList = stationData.DOWN || [];
+                        for (var i = 0; i < downList.length; i++) {
+                            allTrains.push({ dest: downList[i].dest, time: downList[i].time, defaultDest: '屯門' });
+                        }
+                        var upList = stationData.UP || [];
+                        for (var j = 0; j < upList.length; j++) {
+                            allTrains.push({ dest: upList[j].dest, time: upList[j].time, defaultDest: '烏溪沙' });
+                        }
+                        
+                        allTrains.sort(function(a, b) {
+                            return new Date(a.time.replace(/-/g, '/')) - new Date(b.time.replace(/-/g, '/'));
+                        });
+                        var top4Trains = allTrains.slice(0, 4);
+
+                        var html = '<div class="mtr-grid-2x2">';
+                        for (var k = 0; k < 4; k++) {
+                            html += renderMtrCardCompact(top4Trains[k], destMap);
+                        }
+                        html += '</div>';
+                        
+                        container.innerHTML = html;
+                    }
+                })
+                .catch(function() {});
+        }
+
+        function renderMtrCardCompact(t, destMap) {
+            if (!t) {
+                return '<div class="mtr-card-compact" style="opacity: 0.35;"><span style="font-size: 0.95rem; color: var(--sub-text);">暫無班次</span></div>';
+            }
+            var destName = destMap[t.dest] || t.dest || t.defaultDest;
+            var trainTime = new Date(t.time.replace(/-/g, '/'));
+            var diffMin = Math.round((trainTime - new Date()) / 60000);
+            
+            var hours = String(trainTime.getHours()).padStart(2, '0');
+            var mins = String(trainTime.getMinutes()).padStart(2, '0');
+            var clockTime = hours + ':' + mins;
+            
+            var timeText = diffMin <= 0 ? '即到' : diffMin + ' 分';
+            var destColor = (t.dest === 'WKS' || destName === '烏溪沙') ? 'var(--accent-blue)' : 'var(--accent-purple)';
+
+            return '<div class="mtr-card-compact">' +
+                '<span style="font-size: 1.05rem; color: ' + destColor + '; font-weight: 800;">往 ' + destName + '</span>' +
+                '<div style="font-size: 1.9rem; color: var(--accent-green); font-weight: 900; line-height: 1.1; margin: 2px 0;">' + timeText + '</div>' +
+                '<span style="font-size: 1.15rem; color: var(--accent-yellow); font-weight: bold;">' + clockTime + '</span>' +
+            '</div>';
+        }
+
+        window.onload = function() {
+            updateTime();
+            updateHolidayCountdown();
+            fetchWeather();
+            fetchMTR();
+            triggerBoboSpeech(false);
+        };
+
+        setInterval(updateTime, 1000);
+        setInterval(fetchWeather, 300000); 
+        setInterval(fetchMTR, 15000);
+        setInterval(function() { triggerBoboSpeech(false); }, 600000);
+    </script>
+</body>
+</html>
