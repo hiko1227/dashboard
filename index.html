@@ -7,7 +7,6 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/lunar-javascript/1.6.12/lunar.min.js"></script>
     <style>
         :root { 
-            /* 🎄 聖誕暗夜綠金主題 (預設) */
             --bg-color: #091512; 
             --bg-gradient: radial-gradient(circle at top right, #1b2e26 0%, #091512 60%, #1a0d11 100%);
             --card-bg: rgba(18, 38, 31, 0.72); 
@@ -25,7 +24,6 @@
             --bobo-border: #f87171;
         }
 
-        /* ❄️ 聖誕雪白紅金主題 (Light Mode) */
         body.light-mode {
             --bg-color: #fef2f2;
             --bg-gradient: radial-gradient(circle at top left, #ffffff 0%, #fef2f2 65%, #ecfdf5 100%);
@@ -63,7 +61,6 @@
             position: relative;
         }
 
-        /* ❄️ 輕量飄雪層 */
         .snow-container {
             position: fixed;
             top: 0;
@@ -128,7 +125,6 @@
             font-size: 1.05rem;
         }
 
-        /* 🐾 寶寶聖誕助手專區 */
         .bobo-widget {
             display: flex;
             align-items: center;
@@ -172,22 +168,15 @@
             line-height: 1; 
             letter-spacing: -1px;
         }
-        body.light-mode .clock {
-            color: #dc2626;
-        }
-        body.light-mode .wx-temp {
-            color: #15803d;
-        }
-        body:not(.light-mode) .clock {
-            text-shadow: 0 0 16px rgba(250, 204, 21, 0.3);
-        }
+        body.light-mode .clock { color: #dc2626; }
+        body.light-mode .wx-temp { color: #15803d; }
+        body:not(.light-mode) .clock { text-shadow: 0 0 16px rgba(250, 204, 21, 0.3); }
 
         .ampm { font-size: 1.25rem; font-weight: 800; color: var(--accent-red); text-transform: uppercase; }
 
         .wx-box { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
         .wx-temp { font-size: 3rem; font-weight: 900; color: var(--accent-yellow); line-height: 1; }
 
-        /* 🚨 黑雨 / 暴風閃爍動畫 */
         @keyframes blackRainBlink {
             0% { border-color: #ef4444; box-shadow: 0 0 8px #ef4444; }
             50% { border-color: #ffffff; box-shadow: 0 0 16px #ffffff; }
@@ -237,11 +226,8 @@
             align-items: center;
             line-height: 1.1;
         }
-        body.light-mode .section-header {
-            color: #dc2626;
-        }
+        body.light-mode .section-header { color: #dc2626; }
 
-        /* 🚆 港鐵雙排格 */
         .transit-container { display: flex; flex-direction: column; justify-content: center; flex: 1; }
         .mtr-grid-2x2 { 
             display: grid; 
@@ -262,7 +248,6 @@
             text-align: center;
         }
 
-        /* 🌤️ 未來 3 天天氣預報卡片 */
         .forecast-grid-3 {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -302,9 +287,7 @@
             color: var(--accent-yellow);
             line-height: 1.1;
         }
-        body.light-mode .fc-temp {
-            color: #15803d;
-        }
+        body.light-mode .fc-temp { color: #15803d; }
         .fc-psr {
             font-size: 0.92rem;
             font-weight: 800;
@@ -327,7 +310,6 @@
 </head>
 <body>
 
-    <!-- ❄️ 飄雪特效層 -->
     <div class="snow-container" id="snow-container"></div>
 
     <div class="main-grid">
@@ -356,7 +338,6 @@
 
         <!-- 右上：寶寶聖誕對話助手 + 今日天氣與假期倒數 -->
         <div class="panel">
-            <!-- 🐾 寶寶聖誕小助手區塊 -->
             <div class="bobo-widget" onclick="triggerBoboSpeech(true)">
                 <div class="bobo-avatar-container">
                     <img id="bobo-avatar" class="bobo-avatar-img" src="" alt="寶寶">
@@ -414,20 +395,52 @@
     </div>
 
     <script>
-        function initSnowfall() {
-            var container = document.getElementById('snow-container');
-            if (!container) return;
-            var flakes = ['❄', '❅', '❆', '•'];
-            var html = '';
-            for (var i = 0; i < 16; i++) {
-                var left = Math.floor(Math.random() * 100);
-                var duration = 8 + Math.floor(Math.random() * 10);
-                var delay = Math.floor(Math.random() * 10);
-                var size = 0.8 + (Math.random() * 0.8);
-                var char = flakes[i % flakes.length];
-                html += '<div class="snowflake" style="left:' + left + '%; font-size:' + size.toFixed(1) + 'rem; animation-duration:' + duration + 's; animation-delay:-' + delay + 's;">' + char + '</div>';
+        // 舊機安全補位函式
+        function pad2(num) {
+            var n = parseInt(num, 10);
+            return n < 10 ? ('0' + n) : String(n);
+        }
+
+        function ajaxGet(url, callback) {
+            try {
+                var xhr = new XMLHttpRequest();
+                xhr.open('GET', url, true);
+                xhr.onreadystatechange = function() {
+                    if (xhr.readyState === 4) {
+                        if (xhr.status >= 200 && xhr.status < 300) {
+                            try {
+                                var json = JSON.parse(xhr.responseText);
+                                callback(null, json);
+                            } catch (e) {
+                                callback(e, null);
+                            }
+                        } else {
+                            callback(new Error('HTTP ' + xhr.status), null);
+                        }
+                    }
+                };
+                xhr.send();
+            } catch (e) {
+                callback(e, null);
             }
-            container.innerHTML = html;
+        }
+
+        function initSnowfall() {
+            try {
+                var container = document.getElementById('snow-container');
+                if (!container) return;
+                var flakes = ['❄', '❅', '❆', '•'];
+                var html = '';
+                for (var i = 0; i < 16; i++) {
+                    var left = Math.floor(Math.random() * 100);
+                    var duration = 8 + Math.floor(Math.random() * 10);
+                    var delay = Math.floor(Math.random() * 10);
+                    var size = 0.8 + (Math.random() * 0.8);
+                    var char = flakes[i % flakes.length];
+                    html += '<div class="snowflake" style="left:' + left + '%; font-size:' + size.toFixed(1) + 'rem; animation-duration:' + duration + 's; animation-delay:-' + delay + 's;">' + char + '</div>';
+                }
+                container.innerHTML = html;
+            } catch (e) {}
         }
 
         function loadSmartImage(imgElement, baseName) {
@@ -475,54 +488,61 @@
         };
 
         function triggerBoboSpeech(isClick) {
-            var hour = new Date().getHours();
-            var pool = [];
+            try {
+                var hour = new Date().getHours();
+                var pool = [];
 
-            if (isClick) {
-                pool = boboQuotes.interactive;
-            } else {
-                if (hour >= 5 && hour < 12) pool = boboQuotes.morning;
-                else if (hour >= 12 && hour < 18) pool = boboQuotes.afternoon;
-                else pool = boboQuotes.night;
-            }
+                if (isClick) {
+                    pool = boboQuotes.interactive;
+                } else {
+                    if (hour >= 5 && hour < 12) pool = boboQuotes.morning;
+                    else if (hour >= 12 && hour < 18) pool = boboQuotes.afternoon;
+                    else pool = boboQuotes.night;
+                }
 
-            var item = pool[Math.floor(Math.random() * pool.length)];
-            var textEl = document.getElementById('bobo-speech-text');
-            var imgEl = document.getElementById('bobo-avatar');
+                var item = pool[Math.floor(Math.random() * pool.length)];
+                var textEl = document.getElementById('bobo-speech-text');
+                var imgEl = document.getElementById('bobo-avatar');
 
-            if (textEl) textEl.textContent = item.text;
-            if (imgEl && item.img) loadSmartImage(imgEl, item.img);
+                if (textEl) textEl.textContent = item.text;
+                if (imgEl && item.img) loadSmartImage(imgEl, item.img);
+            } catch (e) {}
         }
 
         function toggleTheme() {
             var body = document.body;
-            if (body.classList.contains('light-mode')) {
-                body.classList.remove('light-mode');
-                localStorage.setItem('theme_mode', 'dark');
+            if (body.className.indexOf('light-mode') !== -1) {
+                body.className = body.className.replace(/\blight-mode\b/g, '').replace(/\s+/g, ' ').trim();
+                try { localStorage.setItem('theme_mode', 'dark'); } catch (e) {}
             } else {
-                body.classList.add('light-mode');
-                localStorage.setItem('theme_mode', 'light');
+                body.className = (body.className + ' light-mode').trim();
+                try { localStorage.setItem('theme_mode', 'light'); } catch (e) {}
             }
         }
 
-        var savedTheme = localStorage.getItem('theme_mode');
-        if (savedTheme === 'light') document.body.classList.add('light-mode');
+        try {
+            if (localStorage.getItem('theme_mode') === 'light') {
+                document.body.className = (document.body.className + ' light-mode').trim();
+            }
+        } catch (e) {}
 
         function updateTime() {
-            var now = new Date();
-            var hours = now.getHours();
-            var minutes = String(now.getMinutes()).padStart(2, '0');
-            var seconds = String(now.getSeconds()).padStart(2, '0');
-            var ampm = hours >= 12 ? 'PM' : 'AM';
-            hours = hours % 12; hours = hours ? hours : 12;
-            var hoursStr = String(hours).padStart(2, '0');
-
-            document.getElementById('clock').textContent = hoursStr + ':' + minutes + ':' + seconds;
-            document.getElementById('ampm').textContent = ampm;
-            document.getElementById('date-part').textContent = now.toLocaleDateString('zh-HK', {month:'long', day:'numeric'});
-            document.getElementById('weekday-part').textContent = now.toLocaleDateString('zh-HK', {weekday:'long'});
-
             try {
+                var now = new Date();
+                var h24 = now.getHours();
+                var minutes = pad2(now.getMinutes());
+                var seconds = pad2(now.getSeconds());
+                var ampm = h24 >= 12 ? 'PM' : 'AM';
+                var h12 = h24 % 12;
+                if (h12 === 0) h12 = 12;
+
+                document.getElementById('clock').textContent = pad2(h12) + ':' + minutes + ':' + seconds;
+                document.getElementById('ampm').textContent = ampm;
+
+                var weekdays = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+                document.getElementById('date-part').textContent = (now.getMonth() + 1) + '月' + now.getDate() + '日';
+                document.getElementById('weekday-part').textContent = weekdays[now.getDay()];
+
                 if (typeof Solar !== 'undefined') {
                     var solar = Solar.fromDate(now);
                     var lunar = solar.getLunar();
@@ -537,60 +557,61 @@
                         if (prevJieQi) jieQi = prevJieQi.getName();
                     }
 
-                    var lunarText = gzYear + ', ' + shengXiao + '年' + lunarMonth + '月' + lunarDay + ' | 節氣: ' + (jieQi || '--');
-                    document.getElementById('lunar-info').textContent = lunarText;
+                    document.getElementById('lunar-info').textContent = gzYear + ', ' + shengXiao + '年' + lunarMonth + '月' + lunarDay + ' | 節氣: ' + (jieQi || '--');
                 }
             } catch (e) {}
         }
 
         function updateHolidayCountdown() {
-            var today = new Date();
-            today.setHours(0, 0, 0, 0);
-            
-            var holidays = [
-                { name: "🎄 聖誕節", date: "2026-12-25" },
-                { name: "🎁 聖誕節後第一個周日", date: "2026-12-26" },
-                { name: "🎆 元旦", date: "2027-01-01" },
-                { name: "🧧 農曆年初一", date: "2027-02-06" },
-                { name: "農曆年初三", date: "2027-02-08" },
-                { name: "農曆年初四", date: "2027-02-09" },
-                { name: "耶穌受難節", date: "2027-03-26" },
-                { name: "復活節星期一", date: "2027-03-29" },
-                { name: "清明節", date: "2027-04-05" }
-            ];
+            try {
+                var today = new Date();
+                today.setHours(0, 0, 0, 0);
+                
+                var holidays = [
+                    { name: "🎄 聖誕節", date: "2026-12-25" },
+                    { name: "🎁 聖誕節後第一個周日", date: "2026-12-26" },
+                    { name: "🎆 元旦", date: "2027-01-01" },
+                    { name: "🧧 農曆年初一", date: "2027-02-06" },
+                    { name: "農曆年初三", date: "2027-02-08" },
+                    { name: "農曆年初四", date: "2027-02-09" },
+                    { name: "耶穌受難節", date: "2027-03-26" },
+                    { name: "復活節星期一", date: "2027-03-29" },
+                    { name: "清明節", date: "2027-04-05" }
+                ];
 
-            var upcoming = [];
-            for (var i = 0; i < holidays.length; i++) {
-                var h = holidays[i];
-                var parts = h.date.split('-');
-                var hDate = new Date(parts[0], parts[1] - 1, parts[2]);
-                hDate.setHours(0, 0, 0, 0);
-                var diffDays = Math.ceil((hDate - today) / (1000 * 60 * 60 * 24));
-                if (diffDays >= 0) {
-                    upcoming.push({ name: h.name, diffDays: diffDays });
+                var upcoming = [];
+                for (var i = 0; i < holidays.length; i++) {
+                    var h = holidays[i];
+                    var parts = h.date.split('-');
+                    var hDate = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+                    hDate.setHours(0, 0, 0, 0);
+                    var diffDays = Math.ceil((hDate - today) / (1000 * 60 * 60 * 24));
+                    if (diffDays >= 0) {
+                        upcoming.push({ name: h.name, diffDays: diffDays });
+                    }
                 }
-            }
-            upcoming.sort(function(a, b) { return a.diffDays - b.diffDays; });
+                upcoming.sort(function(a, b) { return a.diffDays - b.diffDays; });
 
-            var el = document.getElementById('holiday-countdown');
-            if (upcoming.length > 0) {
-                var next = upcoming[0];
-                var timeText = next.diffDays === 0 ? '🎅 就是今天！' : next.diffDays + ' 日後';
-                el.innerHTML = 
-                    '<div style="display: flex; justify-content: space-between; align-items: center;">' +
-                        '<span style="font-size: 1.05rem; font-weight: 700; color: var(--sub-text);">假期: <span style="color: var(--accent-red); font-weight: 900;">' + next.name + '</span></span>' +
-                        '<span style="font-size: 1.25rem; font-weight: 900; color: var(--accent-yellow);">' + timeText + '</span>' +
-                    '</div>';
-            }
+                var el = document.getElementById('holiday-countdown');
+                if (upcoming.length > 0 && el) {
+                    var next = upcoming[0];
+                    var timeText = next.diffDays === 0 ? '🎅 就是今天！' : next.diffDays + ' 日後';
+                    el.innerHTML = 
+                        '<div style="display: flex; justify-content: space-between; align-items: center;">' +
+                            '<span style="font-size: 1.05rem; font-weight: 700; color: var(--sub-text);">假期: <span style="color: var(--accent-red); font-weight: 900;">' + next.name + '</span></span>' +
+                            '<span style="font-size: 1.25rem; font-weight: 900; color: var(--accent-yellow);">' + timeText + '</span>' +
+                        '</div>';
+                }
+            } catch (e) {}
         }
 
         function fetchWeather() {
             var cacheBuster = '&_t=' + new Date().getTime();
 
-            fetch('https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=rhrread&lang=tc' + cacheBuster)
-                .then(function(res) { return res.json(); })
-                .then(function(tempData) {
-                    if (tempData && tempData.temperature && tempData.temperature.data && tempData.temperature.data.length > 0) {
+            ajaxGet('https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=rhrread&lang=tc' + cacheBuster, function(err, tempData) {
+                if (err || !tempData) return;
+                try {
+                    if (tempData.temperature && tempData.temperature.data && tempData.temperature.data.length > 0) {
                         var tList = tempData.temperature.data;
                         var targetTemp = null;
                         for (var i = 0; i < tList.length; i++) {
@@ -607,34 +628,29 @@
                         }
                     }
 
-                    if (tempData && tempData.humidity && tempData.humidity.data && tempData.humidity.data.length > 0) {
-                        var hList = tempData.humidity.data;
-                        var targetHumid = hList[0];
+                    if (tempData.humidity && tempData.humidity.data && tempData.humidity.data.length > 0) {
+                        var targetHumid = tempData.humidity.data[0];
                         if (targetHumid && targetHumid.value !== undefined) {
                             document.getElementById('current-humidity').textContent = targetHumid.value + '%';
                         }
                     }
 
-                    if (tempData && tempData.icon && tempData.icon.length > 0) {
+                    if (tempData.icon && tempData.icon.length > 0) {
                         var iconCode = tempData.icon[0];
                         var iconImg = document.getElementById('wx-icon-img');
                         iconImg.src = 'https://www.hko.gov.hk/images/wxicon/pic' + iconCode + '.png';
                         iconImg.style.display = 'block';
                     }
-                })
-                .catch(function(err) { console.log("rhrread error:", err); });
+                } catch (e) {}
+            });
 
-            fetch('https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=fnd&lang=tc' + cacheBuster)
-                .then(function(res) { return res.json(); })
-                .then(function(fData) {
-                    if (fData && fData.weatherForecast && fData.weatherForecast.length > 0) {
+            ajaxGet('https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=fnd&lang=tc' + cacheBuster, function(err, fData) {
+                if (err || !fData) return;
+                try {
+                    if (fData.weatherForecast && fData.weatherForecast.length > 0) {
                         var fcList = fData.weatherForecast;
-                        
                         var now = new Date();
-                        var yyyy = now.getFullYear();
-                        var mm = String(now.getMonth() + 1).padStart(2, '0');
-                        var dd = String(now.getDate()).padStart(2, '0');
-                        var todayStr = '' + yyyy + mm + dd;
+                        var todayStr = '' + now.getFullYear() + pad2(now.getMonth() + 1) + pad2(now.getDate());
 
                         var todayIdx = 0;
                         for (var i = 0; i < fcList.length; i++) {
@@ -678,4 +694,175 @@
                                         '</div>' +
                                         '<img class="fc-icon" src="https://www.hko.gov.hk/images/wxicon/pic' + iconId + '.png" alt="天氣">' +
                                         '<div class="fc-temp">' + minT + '° - ' + maxT + '°</div>' +
-                                        (psrText ? '<div class="fc-psr">' + psrText + '</div>'
+                                        (psrText ? '<div class="fc-psr">' + psrText + '</div>' : '') +
+                                    '</div>';
+                            }
+                        }
+                        if (next3Html) {
+                            document.getElementById('forecast-3day-list').innerHTML = next3Html;
+                        }
+
+                        var updEl = document.getElementById('wx-update-time');
+                        if (updEl) {
+                            updEl.textContent = pad2(now.getHours()) + ':' + pad2(now.getMinutes());
+                        }
+                    }
+                } catch (e) {}
+            });
+
+            fetchWeatherWarnings();
+        }
+
+        function fetchWeatherWarnings() {
+            var warningBox = document.getElementById('weather-warning-box');
+            var cacheBuster = '&_t=' + new Date().getTime();
+
+            ajaxGet('https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=warnsum&lang=tc' + cacheBuster, function(err, data) {
+                if (err || !data) {
+                    if (warningBox) warningBox.style.display = 'none';
+                    return;
+                }
+                var warningList = [];
+                if (data.WTyphoon) {
+                    warningList.push({
+                        code: data.WTyphoon.code,
+                        name: data.WTyphoon.name || '熱帶氣旋警告信號'
+                    });
+                }
+                for (var key in data) {
+                    if (key !== 'WTyphoon' && data[key] && typeof data[key] === 'object') {
+                        var item = data[key];
+                        if (item.name || item.code) {
+                            warningList.push(item);
+                        }
+                    }
+                }
+                renderWarnings(warningList);
+            });
+        }
+
+        function renderWarnings(warningList) {
+            var warningBox = document.getElementById('weather-warning-box');
+            if (!warningBox) return;
+            if (!warningList || warningList.length === 0) {
+                warningBox.style.display = 'none';
+                return;
+            }
+
+            var warningHtml = '';
+            for (var i = 0; i < warningList.length; i++) {
+                var item = warningList[i];
+                var code = (item.code || '').toUpperCase();
+                var nameText = item.name || '';
+                var styleClass = '';
+                var displayName = nameText;
+
+                if (code === 'TC1' || nameText.indexOf('一號') !== -1 || nameText.indexOf('1號') !== -1 || nameText.indexOf('戒備') !== -1 || nameText.indexOf('黃色暴雨') !== -1) {
+                    styleClass = 'warning-yellow';
+                    if (code === 'TC1' && nameText.indexOf('一號') === -1) displayName = '一號戒備信號';
+                } 
+                else if (code === 'TC3' || nameText.indexOf('三號') !== -1 || nameText.indexOf('3號') !== -1 || nameText.indexOf('強風') !== -1 || nameText.indexOf('紅色暴雨') !== -1) {
+                    styleClass = 'warning-red';
+                    if (code === 'TC3' && nameText.indexOf('三號') === -1) displayName = '三號強風信號';
+                } 
+                else if (code.indexOf('TC8') === 0 || code === 'TC9' || code === 'TC10' || nameText.indexOf('八號') !== -1 || nameText.indexOf('九號') !== -1 || nameText.indexOf('十號') !== -1 || nameText.indexOf('黑色暴雨') !== -1) {
+                    styleClass = 'warning-black';
+                    if (code.indexOf('TC8') === 0 && nameText.indexOf('八號') === -1) displayName = '八號烈風或暴風信號';
+                    if (code === 'TC9') displayName = '九號烈風或暴風風力增強信號';
+                    if (code === 'TC10') displayName = '十號颶風信號';
+                }
+
+                var icon = '⚠️';
+                if (code.indexOf('TC') === 0 || displayName.indexOf('信號') !== -1 || displayName.indexOf('風球') !== -1 || displayName.indexOf('戒備') !== -1) icon = '🌀';
+                if (displayName.indexOf('暴雨') !== -1) icon = '🌧️';
+
+                warningHtml += '<span class="warning-badge ' + styleClass + '">' + icon + ' ' + displayName + '</span>';
+            }
+
+            warningBox.innerHTML = warningHtml;
+            warningBox.style.display = warningHtml ? 'flex' : 'none';
+        }
+
+        function fetchMTR() {
+            var container = document.getElementById('mtr-eta-list');
+            var cacheBuster = '&_t=' + new Date().getTime();
+            ajaxGet('https://rt.data.gov.hk/v1/transport/mtr/getSchedule.php?line=TML&sta=HEO' + cacheBuster, function(err, json) {
+                if (err || !json) return;
+                try {
+                    if (json.status === 1 && json.data) {
+                        var stationData = json.data['TML-HEO'];
+                        if (!stationData) {
+                            container.innerHTML = '<div style="color: var(--sub-text); text-align: center; padding: 10px;">暫無列車資料</div>';
+                            return;
+                        }
+
+                        var destMap = { 'WKS': '烏溪沙', 'MOS': '馬鞍山', 'TUM': '屯門', 'HUH': '紅磡', 'ETS': '尖東', 'KAT': '啟德', 'DIH': '鑽石山' };
+                        var allTrains = [];
+                        
+                        var downList = stationData.DOWN || [];
+                        for (var i = 0; i < downList.length; i++) {
+                            allTrains.push({ dest: downList[i].dest, time: downList[i].time, defaultDest: '屯門' });
+                        }
+                        var upList = stationData.UP || [];
+                        for (var j = 0; j < upList.length; j++) {
+                            allTrains.push({ dest: upList[j].dest, time: upList[j].time, defaultDest: '烏溪沙' });
+                        }
+                        
+                        allTrains.sort(function(a, b) {
+                            return new Date(a.time.replace(/-/g, '/')) - new Date(b.time.replace(/-/g, '/'));
+                        });
+                        var top4Trains = allTrains.slice(0, 4);
+
+                        var html = '<div class="mtr-grid-2x2">';
+                        for (var k = 0; k < 4; k++) {
+                            html += renderMtrCardCompact(top4Trains[k], destMap);
+                        }
+                        html += '</div>';
+                        
+                        container.innerHTML = html;
+                    }
+                } catch (e) {}
+            });
+        }
+
+        function renderMtrCardCompact(t, destMap) {
+            if (!t) {
+                return '<div class="mtr-card-compact" style="opacity: 0.35;"><span style="font-size: 1rem; color: var(--sub-text);">暫無班次</span></div>';
+            }
+            var destName = destMap[t.dest] || t.dest || t.defaultDest;
+            var trainTime = new Date(t.time.replace(/-/g, '/'));
+            var diffMin = Math.round((trainTime - new Date()) / 60000);
+            
+            var clockTime = pad2(trainTime.getHours()) + ':' + pad2(trainTime.getMinutes());
+            var timeText = diffMin <= 0 ? '即到' : diffMin + ' 分';
+            var destColor = (t.dest === 'WKS' || destName === '烏溪沙') ? 'var(--accent-blue)' : 'var(--accent-red)';
+
+            return '<div class="mtr-card-compact">' +
+                '<span style="font-size: 1.05rem; color: ' + destColor + '; font-weight: 900; line-height: 1.15;">往 ' + destName + '</span>' +
+                '<div style="font-size: 1.95rem; color: var(--accent-green); font-weight: 900; line-height: 1.05; margin: 2px 0;">' + timeText + '</div>' +
+                '<span style="font-size: 1.15rem; color: var(--accent-yellow); font-weight: 800; line-height: 1.15;">' + clockTime + '</span>' +
+            '</div>';
+        }
+
+        function startDashboard() {
+            initSnowfall();
+            updateTime();
+            updateHolidayCountdown();
+            fetchWeather();
+            fetchMTR();
+            triggerBoboSpeech(false);
+        }
+
+        if (document.readyState === 'complete' || document.readyState === 'interactive') {
+            startDashboard();
+        } else {
+            window.addEventListener('DOMContentLoaded', startDashboard);
+        }
+
+        setInterval(updateTime, 1000);
+        setInterval(fetchWeather, 300000); 
+        setInterval(fetchMTR, 15000);
+        setInterval(function() { triggerBoboSpeech(false); }, 600000);
+    </script>
+</body>
+</html>
