@@ -49,9 +49,9 @@
             background-image: var(--bg-gradient);
             color: var(--text-main); 
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; 
-            padding: 8px; 
+            padding: 10px; 
             margin: 0; 
-            font-size: 1.2rem; 
+            font-size: 1rem; 
             transition: background 0.3s ease, color 0.3s ease;
             -webkit-font-smoothing: antialiased;
             box-sizing: border-box;
@@ -63,7 +63,7 @@
             position: relative;
         }
 
-        /* ❄️ 輕量飄雪層 (不影響觸控與閱讀) */
+        /* ❄️ 輕量飄雪層 */
         .snow-container {
             position: fixed;
             top: 0;
@@ -77,14 +77,14 @@
         .snowflake {
             position: absolute;
             top: -10%;
-            color: rgba(255, 255, 255, 0.55);
+            color: rgba(255, 255, 255, 0.5);
             user-select: none;
             animation-name: snowfall;
             animation-timing-function: linear;
             animation-iteration-count: infinite;
         }
         body.light-mode .snowflake {
-            color: rgba(220, 38, 38, 0.25);
+            color: rgba(220, 38, 38, 0.22);
         }
         @keyframes snowfall {
             0% { transform: translateY(0) rotate(0deg); }
@@ -93,9 +93,9 @@
 
         .main-grid { 
             display: grid; 
-            grid-template-columns: 1fr 1.08fr; 
+            grid-template-columns: 1fr 1.05fr; 
             grid-template-rows: 0.95fr 1.05fr;
-            gap: 8px; 
+            gap: 10px; 
             width: 100%;
             max-width: 1600px; 
             height: 100%;
@@ -105,18 +105,18 @@
         
         .panel { 
             background: var(--card-bg); 
-            padding: 10px 14px; 
+            padding: 12px 16px; 
             border-radius: 16px; 
             border: 1.5px solid var(--border-color); 
             box-shadow: 0 4px 20px rgba(0,0,0,0.12);
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 8px;
             justify-content: space-between;
             overflow: hidden;
         }
 
-        .panel-top-left { justify-content: space-between; }
+        .panel-top-left { justify-content: space-around; }
 
         .theme-toggle-btn {
             background: var(--box-bg);
@@ -125,7 +125,7 @@
             padding: 4px 10px;
             border-radius: 8px;
             cursor: pointer;
-            font-size: 1.2rem;
+            font-size: 1.05rem;
         }
 
         /* 🐾 寶寶聖誕助手專區 */
@@ -141,8 +141,8 @@
             user-select: none;
         }
         .bobo-avatar-container {
-            width: 48px;
-            height: 48px;
+            width: 42px;
+            height: 42px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -150,8 +150,7 @@
             background: rgba(255, 255, 255, 0.15);
             overflow: hidden;
             flex-shrink: 0;
-            border: 2px solid var(--accent-yellow);
-            position: relative;
+            border: 1.5px solid var(--accent-yellow);
         }
         .bobo-avatar-img {
             width: 100%;
@@ -160,14 +159,14 @@
         }
         .bobo-dialog {
             flex: 1;
-            font-size: 1.3rem;
+            font-size: 1.08rem;
             font-weight: 700;
             color: var(--text-main);
             line-height: 1.25;
         }
 
         .clock { 
-            font-size: 4.8rem; 
+            font-size: 3.9rem; 
             font-weight: 900; 
             color: var(--accent-yellow); 
             line-height: 1; 
@@ -180,18 +179,18 @@
             color: #15803d;
         }
         body:not(.light-mode) .clock {
-            text-shadow: 0 0 18px rgba(250, 204, 21, 0.35);
+            text-shadow: 0 0 16px rgba(250, 204, 21, 0.3);
         }
 
-        .ampm { font-size: 1.45rem; font-weight: 800; color: var(--accent-red); text-transform: uppercase; }
+        .ampm { font-size: 1.25rem; font-weight: 800; color: var(--accent-red); text-transform: uppercase; }
 
         .wx-box { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-        .wx-temp { font-size: 3.6rem; font-weight: 900; color: var(--accent-yellow); line-height: 1; }
+        .wx-temp { font-size: 3rem; font-weight: 900; color: var(--accent-yellow); line-height: 1; }
 
         /* 🚨 黑雨 / 暴風閃爍動畫 */
         @keyframes blackRainBlink {
             0% { border-color: #ef4444; box-shadow: 0 0 8px #ef4444; }
-            50% { border-color: #ffffff; box-shadow: 0 0 18px #ffffff; }
+            50% { border-color: #ffffff; box-shadow: 0 0 16px #ffffff; }
             100% { border-color: #ef4444; box-shadow: 0 0 8px #ef4444; }
         }
 
@@ -201,36 +200,36 @@
             background: rgba(248, 113, 113, 0.16);
             color: var(--accent-red);
             border: 1px solid var(--accent-red);
-            padding: 4px 12px;
+            padding: 3px 10px;
             border-radius: 8px;
-            font-size: 1.2rem;
+            font-size: 1rem;
             font-weight: 800;
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            gap: 5px;
         }
         .warning-yellow {
             background: rgba(251, 191, 36, 0.22) !important;
             color: #f59e0b !important;
-            border: 2px solid #f59e0b !important;
-            font-size: 1.25rem !important;
+            border: 1.5px solid #f59e0b !important;
+            font-size: 1.05rem !important;
         }
         .warning-red {
             background: rgba(239, 68, 68, 0.25) !important;
             color: #ef4444 !important;
-            border: 2px solid #ef4444 !important;
-            font-size: 1.3rem !important;
+            border: 1.5px solid #ef4444 !important;
+            font-size: 1.1rem !important;
         }
         .warning-black {
             background: #111827 !important;
             color: #f87171 !important;
-            border: 2px solid #ef4444 !important;
-            font-size: 1.35rem !important;
+            border: 1.5px solid #ef4444 !important;
+            font-size: 1.15rem !important;
             animation: blackRainBlink 1.2s infinite ease-in-out !important;
         }
 
         .section-header {
-            font-size: 1.35rem;
+            font-size: 1.15rem;
             font-weight: 900;
             color: var(--accent-yellow);
             display: flex;
@@ -242,7 +241,7 @@
             color: #dc2626;
         }
 
-        /* 🚆 港鐵放大雙排格 */
+        /* 🚆 港鐵雙排格 */
         .transit-container { display: flex; flex-direction: column; justify-content: center; flex: 1; }
         .mtr-grid-2x2 { 
             display: grid; 
@@ -263,7 +262,7 @@
             text-align: center;
         }
 
-        /* 🌤️ 未來 3 天天氣預報放大卡片 */
+        /* 🌤️ 未來 3 天天氣預報卡片 */
         .forecast-grid-3 {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -274,7 +273,7 @@
             background: var(--box-bg);
             border: 1px solid var(--border-color);
             border-radius: 12px;
-            padding: 6px 6px;
+            padding: 6px;
             display: flex;
             flex-direction: column;
             justify-content: space-evenly;
@@ -282,23 +281,23 @@
             text-align: center;
         }
         .fc-day {
-            font-size: 1.4rem;
+            font-size: 1.15rem;
             font-weight: 900;
             color: var(--text-main);
             line-height: 1.1;
         }
         .fc-date {
-            font-size: 1.05rem;
+            font-size: 0.9rem;
             color: var(--sub-text);
             font-weight: 700;
             line-height: 1.1;
         }
         .fc-icon {
-            width: 58px;
-            height: 58px;
+            width: 48px;
+            height: 48px;
         }
         .fc-temp {
-            font-size: 1.65rem;
+            font-size: 1.35rem;
             font-weight: 900;
             color: var(--accent-yellow);
             line-height: 1.1;
@@ -307,7 +306,7 @@
             color: #15803d;
         }
         .fc-psr {
-            font-size: 1.1rem;
+            font-size: 0.92rem;
             font-weight: 800;
             color: var(--accent-green);
             background: rgba(74, 222, 128, 0.14);
@@ -335,20 +334,20 @@
         <!-- 左上：日期、農曆與大時鐘 -->
         <div class="panel panel-top-left">
             <div style="display: flex; justify-content: space-between; align-items: center;">
-                <div style="display: flex; align-items: baseline; gap: 12px;">
-                    <span style="font-size: 1.6rem;">🎄</span>
-                    <span class="date-part" id="date-part" style="font-size: 1.75rem; font-weight: 900;">--</span>
-                    <span class="weekday-part" id="weekday-part" style="font-size: 1.75rem; font-weight: 900; color: var(--accent-red);">--</span>
+                <div style="display: flex; align-items: baseline; gap: 10px;">
+                    <span style="font-size: 1.35rem;">🎄</span>
+                    <span class="date-part" id="date-part" style="font-size: 1.45rem; font-weight: 900;">--</span>
+                    <span class="weekday-part" id="weekday-part" style="font-size: 1.45rem; font-weight: 900; color: var(--accent-red);">--</span>
                 </div>
                 <button class="theme-toggle-btn" onclick="toggleTheme()" title="切換 聖誕暗夜綠 / 聖誕雪白紅 模式">🎅</button>
             </div>
 
-            <div id="lunar-info" style="font-size: 1.3rem; color: var(--accent-yellow); font-weight: 800; text-align: center; background: var(--box-bg); padding: 6px 10px; border-radius: 10px; border: 1px solid var(--border-color); line-height: 1.2;">
+            <div id="lunar-info" style="font-size: 1.1rem; color: var(--accent-yellow); font-weight: 800; text-align: center; background: var(--box-bg); padding: 6px 10px; border-radius: 10px; border: 1px solid var(--border-color); line-height: 1.2;">
                 載入農曆中...
             </div>
             
             <div style="text-align: center;">
-                <div style="display: flex; align-items: baseline; justify-content: center; gap: 10px;">
+                <div style="display: flex; align-items: baseline; justify-content: center; gap: 8px;">
                     <span class="clock" id="clock">00:00:00</span>
                     <span class="ampm" id="ampm">--</span>
                 </div>
@@ -367,17 +366,17 @@
 
             <div class="wx-box">
                 <div style="display: flex; align-items: center; gap: 10px;">
-                    <img id="wx-icon-img" src="" alt="天氣圖示" style="width: 58px; height: 58px; display: none;" onerror="this.style.display='none'">
+                    <img id="wx-icon-img" src="" alt="天氣圖示" style="width: 50px; height: 50px; display: none;" onerror="this.style.display='none'">
                     <div>
                         <span class="wx-temp" id="current-temp">--°C</span>
-                        <div style="font-size: 1.25rem; font-weight: 800; margin-top: 3px; display: flex; gap: 8px; align-items: center; line-height: 1.15;">
+                        <div style="font-size: 1.05rem; font-weight: 800; margin-top: 3px; display: flex; gap: 8px; align-items: center; line-height: 1.15;">
                             <span style="color: var(--accent-blue);">濕度 <span id="current-humidity">--%</span></span>
                             <span style="color: var(--sub-text);">·</span>
                             <span style="color: var(--accent-green);">降雨 <span id="wx-rain">--</span></span>
                         </div>
                     </div>
                 </div>
-                <div style="text-align: right; font-size: 1.3rem; font-weight: 800; background: var(--box-bg); padding: 6px 12px; border-radius: 10px; border: 1px solid var(--border-color); line-height: 1.25;">
+                <div style="text-align: right; font-size: 1.1rem; font-weight: 800; background: var(--box-bg); padding: 6px 10px; border-radius: 10px; border: 1px solid var(--border-color); line-height: 1.25;">
                     <div style="color: var(--accent-red);">最高 <span id="wx-max">--°C</span></div>
                     <div style="color: var(--accent-green); margin-top: 2px;">最低 <span id="wx-min">--°C</span></div>
                 </div>
@@ -386,7 +385,7 @@
             <div id="weather-warning-box" class="warning-container" style="display: none;"></div>
             
             <div id="holiday-countdown" style="background: var(--box-bg); padding: 6px 12px; border-radius: 10px; border: 1px solid var(--border-color);">
-                <span style="font-size: 1.15rem; color: var(--sub-text);">計算聖誕假期中...</span>
+                <span style="font-size: 1rem; color: var(--sub-text);">計算聖誕假期中...</span>
             </div>
         </div>
 
@@ -396,7 +395,7 @@
                 <span>🔔 港鐵恆安站 實時班次</span>
             </div>
             <div class="transit-container" id="mtr-eta-list">
-                <div style="color: var(--sub-text); text-align: center; padding: 10px; font-size: 1.2rem;">載入港鐵實時資料中...</div>
+                <div style="color: var(--sub-text); text-align: center; padding: 10px; font-size: 1.05rem;">載入港鐵實時資料中...</div>
             </div>
         </div>
 
@@ -404,7 +403,7 @@
         <div class="panel">
             <div class="section-header">
                 <span>⛄ 未來 3 天天氣預報</span>
-                <span id="wx-update-time" style="font-size: 1rem; color: var(--sub-text); font-weight: 700;"></span>
+                <span id="wx-update-time" style="font-size: 0.9rem; color: var(--sub-text); font-weight: 700;"></span>
             </div>
             <div class="forecast-grid-3" id="forecast-3day-list">
                 <div class="forecast-card"><span style="color: var(--sub-text);">載入預報中...</span></div>
@@ -415,7 +414,6 @@
     </div>
 
     <script>
-        // ❄️ 生成輕量飄雪特效 (16 片雪花，確保舊平板流暢不卡頓)
         function initSnowfall() {
             var container = document.getElementById('snow-container');
             if (!container) return;
@@ -425,7 +423,7 @@
                 var left = Math.floor(Math.random() * 100);
                 var duration = 8 + Math.floor(Math.random() * 10);
                 var delay = Math.floor(Math.random() * 10);
-                var size = 0.8 + (Math.random() * 0.9);
+                var size = 0.8 + (Math.random() * 0.8);
                 var char = flakes[i % flakes.length];
                 html += '<div class="snowflake" style="left:' + left + '%; font-size:' + size.toFixed(1) + 'rem; animation-duration:' + duration + 's; animation-delay:-' + delay + 's;">' + char + '</div>';
             }
@@ -442,7 +440,7 @@
                     imgElement.src = './' + baseName + currentExt;
                 } else {
                     imgElement.onerror = null;
-                    imgElement.parentNode.innerHTML = '<span style="font-size: 2rem; line-height: 1;">🐱</span>';
+                    imgElement.parentNode.innerHTML = '<span style="font-size: 1.8rem; line-height: 1;">🐱</span>';
                 }
             }
 
@@ -580,8 +578,8 @@
                 var timeText = next.diffDays === 0 ? '🎅 就是今天！' : next.diffDays + ' 日後';
                 el.innerHTML = 
                     '<div style="display: flex; justify-content: space-between; align-items: center;">' +
-                        '<span style="font-size: 1.25rem; font-weight: 700; color: var(--sub-text);">假期: <span style="color: var(--accent-red); font-weight: 900;">' + next.name + '</span></span>' +
-                        '<span style="font-size: 1.45rem; font-weight: 900; color: var(--accent-yellow);">' + timeText + '</span>' +
+                        '<span style="font-size: 1.05rem; font-weight: 700; color: var(--sub-text);">假期: <span style="color: var(--accent-red); font-weight: 900;">' + next.name + '</span></span>' +
+                        '<span style="font-size: 1.25rem; font-weight: 900; color: var(--accent-yellow);">' + timeText + '</span>' +
                     '</div>';
             }
         }
@@ -680,175 +678,4 @@
                                         '</div>' +
                                         '<img class="fc-icon" src="https://www.hko.gov.hk/images/wxicon/pic' + iconId + '.png" alt="天氣">' +
                                         '<div class="fc-temp">' + minT + '° - ' + maxT + '°</div>' +
-                                        (psrText ? '<div class="fc-psr">' + psrText + '</div>' : '') +
-                                    '</div>';
-                            }
-                        }
-                        if (next3Html) {
-                            document.getElementById('forecast-3day-list').innerHTML = next3Html;
-                        }
-
-                        var updEl = document.getElementById('wx-update-time');
-                        if (updEl) {
-                            var h = String(now.getHours()).padStart(2, '0');
-                            var m = String(now.getMinutes()).padStart(2, '0');
-                            updEl.textContent = h + ':' + m;
-                        }
-                    }
-                })
-                .catch(function(err) { console.log("fnd error:", err); });
-
-            fetchWeatherWarnings();
-        }
-
-        function fetchWeatherWarnings() {
-            var warningBox = document.getElementById('weather-warning-box');
-            var cacheBuster = '&_t=' + new Date().getTime();
-
-            fetch('https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=warnsum&lang=tc' + cacheBuster)
-                .then(function(res) { return res.json(); })
-                .then(function(data) {
-                    var warningList = [];
-                    if (data && data.WTyphoon) {
-                        warningList.push({
-                            code: data.WTyphoon.code,
-                            name: data.WTyphoon.name || '熱帶氣旋警告信號'
-                        });
-                    }
-                    if (data) {
-                        for (var key in data) {
-                            if (key !== 'WTyphoon' && data[key] && typeof data[key] === 'object') {
-                                var item = data[key];
-                                if (item.name || item.code) {
-                                    warningList.push(item);
-                                }
-                            }
-                        }
-                    }
-                    renderWarnings(warningList);
-                })
-                .catch(function() {
-                    warningBox.style.display = 'none';
-                });
-        }
-
-        function renderWarnings(warningList) {
-            var warningBox = document.getElementById('weather-warning-box');
-            if (!warningList || warningList.length === 0) {
-                warningBox.style.display = 'none';
-                return;
-            }
-
-            var warningHtml = '';
-            for (var i = 0; i < warningList.length; i++) {
-                var item = warningList[i];
-                var code = (item.code || '').toUpperCase();
-                var nameText = item.name || '';
-                var styleClass = '';
-                var displayName = nameText;
-
-                if (code === 'TC1' || nameText.indexOf('一號') !== -1 || nameText.indexOf('1號') !== -1 || nameText.indexOf('戒備') !== -1 || nameText.indexOf('黃色暴雨') !== -1) {
-                    styleClass = 'warning-yellow';
-                    if (code === 'TC1' && nameText.indexOf('一號') === -1) displayName = '一號戒備信號';
-                } 
-                else if (code === 'TC3' || nameText.indexOf('三號') !== -1 || nameText.indexOf('3號') !== -1 || nameText.indexOf('強風') !== -1 || nameText.indexOf('紅色暴雨') !== -1) {
-                    styleClass = 'warning-red';
-                    if (code === 'TC3' && nameText.indexOf('三號') === -1) displayName = '三號強風信號';
-                } 
-                else if (code.indexOf('TC8') === 0 || code === 'TC9' || code === 'TC10' || nameText.indexOf('八號') !== -1 || nameText.indexOf('九號') !== -1 || nameText.indexOf('十號') !== -1 || nameText.indexOf('黑色暴雨') !== -1) {
-                    styleClass = 'warning-black';
-                    if (code.indexOf('TC8') === 0 && nameText.indexOf('八號') === -1) displayName = '八號烈風或暴風信號';
-                    if (code === 'TC9') displayName = '九號烈風或暴風風力增強信號';
-                    if (code === 'TC10') displayName = '十號颶風信號';
-                }
-
-                var icon = '⚠️';
-                if (code.indexOf('TC') === 0 || displayName.indexOf('信號') !== -1 || displayName.indexOf('風球') !== -1 || displayName.indexOf('戒備') !== -1) icon = '🌀';
-                if (displayName.indexOf('暴雨') !== -1) icon = '🌧️';
-
-                warningHtml += '<span class="warning-badge ' + styleClass + '">' + icon + ' ' + displayName + '</span>';
-            }
-
-            warningBox.innerHTML = warningHtml;
-            warningBox.style.display = warningHtml ? 'flex' : 'none';
-        }
-
-        function fetchMTR() {
-            var container = document.getElementById('mtr-eta-list');
-            fetch('https://rt.data.gov.hk/v1/transport/mtr/getSchedule.php?line=TML&sta=HEO')
-                .then(function(res) { return res.json(); })
-                .then(function(json) {
-                    if (json && json.status === 1 && json.data) {
-                        var stationData = json.data['TML-HEO'];
-                        if (!stationData) {
-                            container.innerHTML = '<div style="color: var(--sub-text); text-align: center; padding: 10px;">暫無列車資料</div>';
-                            return;
-                        }
-
-                        var destMap = { 'WKS': '烏溪沙', 'MOS': '馬鞍山', 'TUM': '屯門', 'HUH': '紅磡', 'ETS': '尖東', 'KAT': '啟德', 'DIH': '鑽石山' };
-                        var allTrains = [];
-                        
-                        var downList = stationData.DOWN || [];
-                        for (var i = 0; i < downList.length; i++) {
-                            allTrains.push({ dest: downList[i].dest, time: downList[i].time, defaultDest: '屯門' });
-                        }
-                        var upList = stationData.UP || [];
-                        for (var j = 0; j < upList.length; j++) {
-                            allTrains.push({ dest: upList[j].dest, time: upList[j].time, defaultDest: '烏溪沙' });
-                        }
-                        
-                        allTrains.sort(function(a, b) {
-                            return new Date(a.time.replace(/-/g, '/')) - new Date(b.time.replace(/-/g, '/'));
-                        });
-                        var top4Trains = allTrains.slice(0, 4);
-
-                        var html = '<div class="mtr-grid-2x2">';
-                        for (var k = 0; k < 4; k++) {
-                            html += renderMtrCardCompact(top4Trains[k], destMap);
-                        }
-                        html += '</div>';
-                        
-                        container.innerHTML = html;
-                    }
-                })
-                .catch(function() {});
-        }
-
-        function renderMtrCardCompact(t, destMap) {
-            if (!t) {
-                return '<div class="mtr-card-compact" style="opacity: 0.35;"><span style="font-size: 1.1rem; color: var(--sub-text);">暫無班次</span></div>';
-            }
-            var destName = destMap[t.dest] || t.dest || t.defaultDest;
-            var trainTime = new Date(t.time.replace(/-/g, '/'));
-            var diffMin = Math.round((trainTime - new Date()) / 60000);
-            
-            var hours = String(trainTime.getHours()).padStart(2, '0');
-            var mins = String(trainTime.getMinutes()).padStart(2, '0');
-            var clockTime = hours + ':' + mins;
-            
-            var timeText = diffMin <= 0 ? '即到' : diffMin + ' 分';
-            var destColor = (t.dest === 'WKS' || destName === '烏溪沙') ? 'var(--accent-blue)' : 'var(--accent-red)';
-
-            return '<div class="mtr-card-compact">' +
-                '<span style="font-size: 1.25rem; color: ' + destColor + '; font-weight: 900; line-height: 1.15;">往 ' + destName + '</span>' +
-                '<div style="font-size: 2.35rem; color: var(--accent-green); font-weight: 900; line-height: 1.05; margin: 2px 0;">' + timeText + '</div>' +
-                '<span style="font-size: 1.35rem; color: var(--accent-yellow); font-weight: 800; line-height: 1.15;">' + clockTime + '</span>' +
-            '</div>';
-        }
-
-        window.onload = function() {
-            initSnowfall();
-            updateTime();
-            updateHolidayCountdown();
-            fetchWeather();
-            fetchMTR();
-            triggerBoboSpeech(false);
-        };
-
-        setInterval(updateTime, 1000);
-        setInterval(fetchWeather, 300000); 
-        setInterval(fetchMTR, 15000);
-        setInterval(function() { triggerBoboSpeech(false); }, 600000);
-    </script>
-</body>
-</html>
+                                        (psrText ? '<div class="fc-psr">' + psrText + '</div>'
