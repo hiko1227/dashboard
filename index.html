@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>3008 Tablet Dashboard - Christmas Max Font</title>
+    <title>3008 Tablet Dashboard - Ultra Large Text</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/lunar-javascript/1.6.12/lunar.min.js"></script>
     <style>
         :root { 
             --bg-color: #091512; 
             --bg-gradient: radial-gradient(circle at top right, #1b2e26 0%, #091512 60%, #1a0d11 100%);
-            --card-bg: rgba(18, 38, 31, 0.78); 
+            --card-bg: rgba(18, 38, 31, 0.82); 
             --text-main: #fefce8; 
             --accent-blue: #93c5fd;
             --accent-green: #4ade80;
@@ -18,16 +18,16 @@
             --accent-orange: #fb923c;
             --accent-red: #f87171;
             --sub-text: #d1fae5;
-            --box-bg: rgba(7, 20, 16, 0.62);
-            --border-color: rgba(250, 204, 21, 0.42);
-            --bobo-bubble-bg: rgba(220, 38, 38, 0.22);
+            --box-bg: rgba(7, 20, 16, 0.68);
+            --border-color: rgba(250, 204, 21, 0.45);
+            --bobo-bubble-bg: rgba(220, 38, 38, 0.25);
             --bobo-border: #f87171;
         }
 
         body.light-mode {
             --bg-color: #fef2f2;
             --bg-gradient: radial-gradient(circle at top left, #ffffff 0%, #fef2f2 65%, #ecfdf5 100%);
-            --card-bg: rgba(255, 255, 255, 0.94);
+            --card-bg: rgba(255, 255, 255, 0.95);
             --text-main: #14362b;
             --accent-blue: #1d4ed8;
             --accent-green: #15803d;
@@ -47,7 +47,7 @@
             background-image: var(--bg-gradient);
             color: var(--text-main); 
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; 
-            padding: 5px; 
+            padding: 3px; 
             margin: 0; 
             transition: background 0.3s ease, color 0.3s ease;
             -webkit-font-smoothing: antialiased;
@@ -74,14 +74,14 @@
         .snowflake {
             position: absolute;
             top: -10%;
-            color: rgba(255, 255, 255, 0.45);
+            color: rgba(255, 255, 255, 0.38);
             user-select: none;
             animation-name: snowfall;
             animation-timing-function: linear;
             animation-iteration-count: infinite;
         }
         body.light-mode .snowflake {
-            color: rgba(220, 38, 38, 0.2);
+            color: rgba(220, 38, 38, 0.18);
         }
         @keyframes snowfall {
             0% { transform: translateY(0) rotate(0deg); }
@@ -90,9 +90,9 @@
 
         .main-grid { 
             display: grid; 
-            grid-template-columns: 0.96fr 1.04fr; 
-            grid-template-rows: 0.92fr 1.08fr;
-            gap: 5px; 
+            grid-template-columns: 0.94fr 1.06fr; 
+            grid-template-rows: 0.96fr 1.04fr;
+            gap: 4px; 
             width: 100%;
             height: 100%;
             position: relative;
@@ -101,47 +101,46 @@
         
         .panel { 
             background: var(--card-bg); 
-            padding: 6px 9px; 
-            border-radius: 12px; 
+            padding: 4px 6px; 
+            border-radius: 10px; 
             border: 1.5px solid var(--border-color); 
             display: flex;
             flex-direction: column;
-            gap: 4px;
+            gap: 3px;
             justify-content: space-between;
             overflow: hidden;
             box-sizing: border-box;
         }
 
-        .panel-top-left { justify-content: space-between; }
-
         .theme-toggle-btn {
             background: var(--box-bg);
             border: 1px solid var(--border-color);
             color: var(--text-main);
-            padding: 2px 7px;
-            border-radius: 7px;
+            padding: 1px 6px;
+            border-radius: 6px;
             cursor: pointer;
-            font-size: 3.2vh;
-            line-height: 1.1;
+            font-size: 4vh;
+            line-height: 1.05;
+            flex-shrink: 0;
         }
 
-        /* 🐾 寶寶聖誕助手專區 */
+        /* 🐾 寶寶聖誕助手（超精簡大字） */
         .bobo-widget {
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
             background: var(--bobo-bubble-bg);
             border: 1.5px solid var(--bobo-border);
-            border-radius: 10px;
-            padding: 4px 8px;
+            border-radius: 9px;
+            padding: 3px 6px;
             cursor: pointer;
             user-select: none;
         }
         .bobo-avatar-container {
-            width: 6.5vh;
-            height: 6.5vh;
-            min-width: 36px;
-            min-height: 36px;
+            width: 7.2vh;
+            height: 7.2vh;
+            min-width: 38px;
+            min-height: 38px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -158,28 +157,28 @@
         }
         .bobo-dialog {
             flex: 1;
-            font-size: 3.1vh;
-            font-weight: 800;
+            font-size: 5.2vh;
+            font-weight: 900;
             color: var(--text-main);
-            line-height: 1.18;
+            line-height: 1.08;
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
 
-        /* ⏰ 極大時鐘 */
+        /* ⏰ 維持滿意嘅時鐘大小 */
         .clock-wrap {
             flex: 1;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 6px;
+            gap: 5px;
         }
         .clock { 
             font-size: 13.5vh; 
             font-weight: 900; 
             color: var(--accent-yellow); 
-            line-height: 0.95; 
+            line-height: 0.9; 
             letter-spacing: -1.5px;
         }
         body.light-mode .clock { color: #dc2626; }
@@ -187,28 +186,28 @@
         body:not(.light-mode) .clock { text-shadow: 0 0 18px rgba(250, 204, 21, 0.35); }
 
         .ampm { 
-            font-size: 3.8vh; 
+            font-size: 4.5vh; 
             font-weight: 900; 
             color: var(--accent-red); 
             text-transform: uppercase; 
             align-self: flex-end;
-            margin-bottom: 1.2vh;
+            margin-bottom: 0.8vh;
         }
 
-        /* 🌡️ 今日天氣大字 */
+        /* 🌡️ 今日天氣超大字 */
         .wx-box { 
             display: flex; 
             align-items: center; 
             justify-content: space-between; 
-            gap: 6px; 
+            gap: 4px; 
             flex: 1;
         }
         .wx-temp { 
-            font-size: 10.5vh; 
+            font-size: 11.2vh; 
             font-weight: 900; 
             color: var(--accent-yellow); 
-            line-height: 0.95; 
-            letter-spacing: -1px;
+            line-height: 0.92; 
+            letter-spacing: -1.5px;
         }
 
         @keyframes blackRainBlink {
@@ -217,20 +216,20 @@
             100% { border-color: #ef4444; box-shadow: 0 0 8px #ef4444; }
         }
 
-        .warning-container { display: flex; flex-wrap: wrap; gap: 4px; }
+        .warning-container { display: flex; flex-wrap: wrap; gap: 3px; }
         
         .warning-badge {
-            background: rgba(248, 113, 113, 0.18);
+            background: rgba(248, 113, 113, 0.2);
             color: var(--accent-red);
             border: 1.5px solid var(--accent-red);
-            padding: 2px 8px;
-            border-radius: 7px;
-            font-size: 2.8vh;
+            padding: 1px 6px;
+            border-radius: 6px;
+            font-size: 4vh;
             font-weight: 900;
             display: inline-flex;
             align-items: center;
-            gap: 4px;
-            line-height: 1.15;
+            gap: 3px;
+            line-height: 1.05;
         }
         .warning-yellow {
             background: rgba(251, 191, 36, 0.25) !important;
@@ -249,50 +248,40 @@
             animation: blackRainBlink 1.2s infinite ease-in-out !important;
         }
 
-        .section-header {
-            font-size: 3.3vh;
-            font-weight: 900;
-            color: var(--accent-yellow);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            line-height: 1.1;
-        }
-        body.light-mode .section-header { color: #dc2626; }
-
-        /* 🚆 港鐵大字雙排格 */
-        .transit-container { display: flex; flex-direction: column; justify-content: center; flex: 1; }
+        /* 🚆 港鐵大字雙排格（拿走標題列全高顯示） */
+        .transit-container { display: flex; flex-direction: column; justify-content: center; flex: 1; height: 100%; }
         .mtr-grid-2x2 { 
             display: grid; 
             grid-template-columns: repeat(2, 1fr); 
             grid-template-rows: repeat(2, 1fr);
-            gap: 5px; 
+            gap: 4px; 
             height: 100%; 
         }
         .mtr-card-compact {
             background: var(--box-bg);
             border: 1px solid var(--border-color);
-            border-radius: 10px;
-            padding: 2px 4px;
+            border-radius: 9px;
+            padding: 1px 2px;
             display: flex;
             flex-direction: column;
-            justify-content: center;
+            justify-content: space-evenly;
             align-items: center;
             text-align: center;
         }
 
-        /* 🌤️ 未來 3 天天氣預報大字卡片 */
+        /* 🌤️ 未來 3 天天氣預報（拿走標題列全高顯示） */
         .forecast-grid-3 {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 5px;
+            gap: 4px;
             flex: 1;
+            height: 100%;
         }
         .forecast-card {
             background: var(--box-bg);
             border: 1px solid var(--border-color);
-            border-radius: 10px;
-            padding: 3px 2px;
+            border-radius: 9px;
+            padding: 2px 1px;
             display: flex;
             flex-direction: column;
             justify-content: space-evenly;
@@ -300,41 +289,42 @@
             text-align: center;
         }
         .fc-day {
-            font-size: 3.3vh;
+            font-size: 4.8vh;
             font-weight: 900;
             color: var(--text-main);
-            line-height: 1.05;
+            line-height: 1;
         }
         .fc-date {
-            font-size: 2.5vh;
+            font-size: 3.8vh;
             color: var(--sub-text);
-            font-weight: 800;
-            line-height: 1.05;
+            font-weight: 900;
+            line-height: 1;
+            margin-top: 2px;
         }
         .fc-icon {
-            width: 8vh;
-            height: 8vh;
+            width: 8.5vh;
+            height: 8.5vh;
         }
         .fc-temp {
-            font-size: 4.1vh;
+            font-size: 5.5vh;
             font-weight: 900;
             color: var(--accent-yellow);
-            line-height: 1.05;
-            letter-spacing: -0.5px;
+            line-height: 1;
+            letter-spacing: -1px;
         }
         body.light-mode .fc-temp { color: #15803d; }
         .fc-psr {
-            font-size: 2.5vh;
+            font-size: 4.1vh;
             font-weight: 900;
             color: var(--accent-green);
-            background: rgba(74, 222, 128, 0.16);
-            padding: 1px 6px;
+            background: rgba(74, 222, 128, 0.18);
+            padding: 1px 5px;
             border-radius: 5px;
-            line-height: 1.15;
+            line-height: 1.05;
         }
         body.light-mode .fc-psr {
             color: #dc2626;
-            background: rgba(220, 38, 38, 0.12);
+            background: rgba(220, 38, 38, 0.14);
         }
     </style>
 </head>
@@ -343,18 +333,17 @@
     <div class="snow-container" id="snow-container"></div>
 
     <div class="main-grid">
-        <!-- 左上：日期、農曆與超大時鐘 -->
-        <div class="panel panel-top-left">
+        <!-- 左上：極大日期、農曆 + 滿意大小時鐘 -->
+        <div class="panel">
             <div style="display: flex; justify-content: space-between; align-items: center;">
-                <div style="display: flex; align-items: baseline; gap: 8px;">
-                    <span style="font-size: 3.8vh;">🎄</span>
-                    <span class="date-part" id="date-part" style="font-size: 4.3vh; font-weight: 900; line-height: 1.05;">--</span>
-                    <span class="weekday-part" id="weekday-part" style="font-size: 4.3vh; font-weight: 900; color: var(--accent-red); line-height: 1.05;">--</span>
+                <div style="display: flex; align-items: baseline; gap: 6px; overflow: hidden;">
+                    <span class="date-part" id="date-part" style="font-size: 6.6vh; font-weight: 900; line-height: 1; white-space: nowrap;">--</span>
+                    <span class="weekday-part" id="weekday-part" style="font-size: 6.6vh; font-weight: 900; color: var(--accent-red); line-height: 1; white-space: nowrap;">--</span>
                 </div>
                 <button class="theme-toggle-btn" onclick="toggleTheme()" title="切換聖誕主題">🎅</button>
             </div>
 
-            <div id="lunar-info" style="font-size: 3.1vh; color: var(--accent-yellow); font-weight: 800; text-align: center; background: var(--box-bg); padding: 4px 6px; border-radius: 8px; border: 1px solid var(--border-color); line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+            <div id="lunar-info" style="font-size: 4.9vh; color: var(--accent-yellow); font-weight: 900; text-align: center; background: var(--box-bg); padding: 2px 4px; border-radius: 7px; border: 1px solid var(--border-color); line-height: 1.08; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
                 載入農曆中...
             </div>
             
@@ -364,60 +353,53 @@
             </div>
         </div>
 
-        <!-- 右上：寶寶聖誕助手 + 今日天氣與假期倒數 -->
+        <!-- 右上：超大寶寶金句 + 超大濕度/高低溫/假期 -->
         <div class="panel">
             <div class="bobo-widget" onclick="triggerBoboSpeech(true)">
                 <div class="bobo-avatar-container">
                     <img id="bobo-avatar" class="bobo-avatar-img" src="" alt="寶寶">
                 </div>
-                <div class="bobo-dialog" id="bobo-speech-text">🎅 寶寶幫你監看中...</div>
+                <div class="bobo-dialog" id="bobo-speech-text">🎄 寶寶監看中...</div>
             </div>
 
             <div class="wx-box">
-                <div style="display: flex; align-items: center; gap: 8px;">
-                    <img id="wx-icon-img" src="" alt="天氣圖示" style="width: 8.5vh; height: 8.5vh; display: none;" onerror="this.style.display='none'">
+                <div style="display: flex; align-items: center; gap: 4px;">
+                    <img id="wx-icon-img" src="" alt="天氣" style="width: 8.5vh; height: 8.5vh; display: none;" onerror="this.style.display='none'">
                     <div>
                         <span class="wx-temp" id="current-temp">--°C</span>
-                        <div style="font-size: 2.9vh; font-weight: 900; margin-top: 2px; display: flex; gap: 6px; align-items: center; line-height: 1.1;">
-                            <span style="color: var(--accent-blue);">濕 <span id="current-humidity">--%</span></span>
+                        <div style="font-size: 4.7vh; font-weight: 900; margin-top: 1px; display: flex; gap: 5px; align-items: center; line-height: 1.02;">
+                            <span style="color: var(--accent-blue);">濕<span id="current-humidity">--%</span></span>
                             <span style="color: var(--sub-text);">·</span>
-                            <span style="color: var(--accent-green);">雨 <span id="wx-rain">--</span></span>
+                            <span style="color: var(--accent-green);">雨<span id="wx-rain">--</span></span>
                         </div>
                     </div>
                 </div>
-                <div style="text-align: right; font-size: 3.1vh; font-weight: 900; background: var(--box-bg); padding: 4px 8px; border-radius: 8px; border: 1px solid var(--border-color); line-height: 1.2;">
-                    <div style="color: var(--accent-red);">高 <span id="wx-max">--°</span></div>
-                    <div style="color: var(--accent-green); margin-top: 2px;">低 <span id="wx-min">--°</span></div>
+                <div style="text-align: right; font-size: 4.7vh; font-weight: 900; background: var(--box-bg); padding: 2px 6px; border-radius: 7px; border: 1px solid var(--border-color); line-height: 1.08;">
+                    <div style="color: var(--accent-red);">高<span id="wx-max">--°</span></div>
+                    <div style="color: var(--accent-green);">低<span id="wx-min">--°</span></div>
                 </div>
             </div>
             
             <div id="weather-warning-box" class="warning-container" style="display: none;"></div>
             
-            <div id="holiday-countdown" style="background: var(--box-bg); padding: 4px 8px; border-radius: 8px; border: 1px solid var(--border-color);">
-                <span style="font-size: 2.8vh; color: var(--sub-text);">計算聖誕假期中...</span>
+            <div id="holiday-countdown" style="background: var(--box-bg); padding: 2px 6px; border-radius: 7px; border: 1px solid var(--border-color);">
+                <span style="font-size: 4.4vh; color: var(--sub-text);">計算假期中...</span>
             </div>
         </div>
 
-        <!-- 左下：港鐵恆安站 -->
+        <!-- 左下：港鐵恆安站（無標題列、超大字格） -->
         <div class="panel">
-            <div class="section-header">
-                <span>🔔 港鐵恆安站 實時班次</span>
-            </div>
             <div class="transit-container" id="mtr-eta-list">
-                <div style="color: var(--sub-text); text-align: center; padding: 6px; font-size: 3vh;">載入港鐵資料中...</div>
+                <div style="color: var(--sub-text); text-align: center; font-size: 4.5vh;">載入港鐵中...</div>
             </div>
         </div>
 
-        <!-- 右下：未來 3 天天氣預報 -->
+        <!-- 右下：未來 3 天天氣預報（無標題列、超大字格） -->
         <div class="panel">
-            <div class="section-header">
-                <span>⛄ 未來 3 天天氣預報</span>
-                <span id="wx-update-time" style="font-size: 2.4vh; color: var(--sub-text); font-weight: 800;"></span>
-            </div>
             <div class="forecast-grid-3" id="forecast-3day-list">
-                <div class="forecast-card"><span style="color: var(--sub-text); font-size: 2.8vh;">載入預報中...</span></div>
-                <div class="forecast-card"><span style="color: var(--sub-text); font-size: 2.8vh;">載入預報中...</span></div>
-                <div class="forecast-card"><span style="color: var(--sub-text); font-size: 2.8vh;">載入預報中...</span></div>
+                <div class="forecast-card"><span style="color: var(--sub-text); font-size: 4.2vh;">載入中</span></div>
+                <div class="forecast-card"><span style="color: var(--sub-text); font-size: 4.2vh;">載入中</span></div>
+                <div class="forecast-card"><span style="color: var(--sub-text); font-size: 4.2vh;">載入中</span></div>
             </div>
         </div>
     </div>
@@ -428,7 +410,6 @@
             return n < 10 ? ('0' + n) : String(n);
         }
 
-        // 雙重保證讀取 JSON（優先用 fetch，唔支援先自動降級用 XMLHttpRequest）
         function loadJSON(url, callback) {
             if (typeof window.fetch === 'function') {
                 window.fetch(url)
@@ -465,7 +446,7 @@
                 if (!container) return;
                 var flakes = ['❄', '❅', '❆', '•'];
                 var html = '';
-                for (var i = 0; i < 14; i++) {
+                for (var i = 0; i < 12; i++) {
                     var left = Math.floor(Math.random() * 100);
                     var duration = 8 + Math.floor(Math.random() * 10);
                     var delay = Math.floor(Math.random() * 10);
@@ -487,7 +468,7 @@
                     imgElement.src = './' + baseName + currentExt;
                 } else {
                     imgElement.onerror = null;
-                    imgElement.parentNode.innerHTML = '<span style="font-size: 4vh; line-height: 1;">🐱</span>';
+                    imgElement.parentNode.innerHTML = '<span style="font-size: 5vh; line-height: 1;">🐱</span>';
                 }
             }
 
@@ -495,29 +476,30 @@
             tryNext();
         }
 
+        // 精簡短句，確保超大字體一行睇晒
         var boboQuotes = {
             morning: [
-                { text: "🎄 早晨！冬天凍記得著暖啲衫！", img: "bobo_happy" },
-                { text: "🎅 就黎聖誕啦，今日充滿活力！", img: "bobo_curious" },
-                { text: "🦌 寶寶拉緊雪橇準備出發喵~", img: "bobo_playful" }
+                { text: "🎄 早晨！天氣凍著暖啲", img: "bobo_happy" },
+                { text: "🎅 今日都要充滿活力！", img: "bobo_curious" },
+                { text: "🦌 寶寶陪你開始新一日", img: "bobo_playful" }
             ],
             afternoon: [
-                { text: "🎁 下午茶時間！有冇聖誕罐罐？", img: "bobo_love" },
-                { text: "❄️ 天氣涼涼哋，窩喺被窩伸懶腰~", img: "bobo_cozy" },
-                { text: "🔔 叮叮噹~ 寶寶同你睇住畫面！", img: "bobo_curious" }
+                { text: "🎁 下午茶有冇豪華罐罐？", img: "bobo_love" },
+                { text: "❄️ 涼涼哋最啱伸懶腰~", img: "bobo_cozy" },
+                { text: "🔔 寶寶幫你睇實個畫面", img: "bobo_curious" }
             ],
             night: [
-                { text: "🌟 今晚早啲休息，發個聖誕甜夢~", img: "bobo_cozy" },
-                { text: "🎄 凍冰冰夜晚，今晚食咩暖胃？", img: "bobo_shy" },
-                { text: "🎅 今日辛苦啦，寶寶陪你過聖誕！", img: "bobo_happy" }
+                { text: "🌟 早啲休息發個甜夢~", img: "bobo_cozy" },
+                { text: "🎄 今晚食咩暖胃好呀？", img: "bobo_shy" },
+                { text: "🎅 辛苦晒！寶寶陪住你", img: "bobo_happy" }
             ],
             interactive: [
-                { text: "🎁 聖誕禮物係咪豪華大罐罐？喵！", img: "bobo_love" },
-                { text: "🎄 Merry Christmas！一切正常！", img: "bobo_curious" },
-                { text: "❄️ 唔好喺聖誕樹下偷摸我肚肚啦！", img: "bobo_shy" },
-                { text: "⛄ 出門前記得睇未來幾日天氣呀~", img: "bobo_playful" },
-                { text: "🦌 馴鹿寶寶祝你日日開開心心！", img: "bobo_happy" },
-                { text: "🔥 暖笠笠好舒服，想睡聖誕覺~", img: "bobo_cozy" }
+                { text: "🎁 聖誕禮物係咪大罐罐？", img: "bobo_love" },
+                { text: "🎄 Merry Christmas！喵~", img: "bobo_curious" },
+                { text: "❄️ 唔好偷摸我肚肚啦！", img: "bobo_shy" },
+                { text: "⛄ 出門記得睇天氣預報", img: "bobo_playful" },
+                { text: "🦌 祝你日日都開開心心", img: "bobo_happy" },
+                { text: "🔥 暖笠笠想睡個聖誕覺", img: "bobo_cozy" }
             ]
         };
 
@@ -575,7 +557,7 @@
                 if (clockEl) clockEl.textContent = pad2(h12) + ':' + minutes + ':' + seconds;
                 if (ampmEl) ampmEl.textContent = ampm;
 
-                var weekdays = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+                var weekdays = ['週日', '週一', '週二', '週三', '週四', '週五', '週六'];
                 var dateEl = document.getElementById('date-part');
                 var weekEl = document.getElementById('weekday-part');
                 if (dateEl) dateEl.textContent = (now.getMonth() + 1) + '月' + now.getDate() + '日';
@@ -584,7 +566,6 @@
                 if (typeof Solar !== 'undefined') {
                     var solar = Solar.fromDate(now);
                     var lunar = solar.getLunar();
-                    var gzYear = lunar.getYearInGanZhi();
                     var shengXiao = lunar.getYearShengXiao();
                     var lunarMonth = lunar.getMonthInChinese();
                     var lunarDay = lunar.getDayInChinese();
@@ -597,7 +578,7 @@
 
                     var lunarEl = document.getElementById('lunar-info');
                     if (lunarEl) {
-                        lunarEl.textContent = gzYear + ' · ' + shengXiao + '年' + lunarMonth + '月' + lunarDay + ' · ' + (jieQi || '--');
+                        lunarEl.textContent = shengXiao + '年' + lunarMonth + '月' + lunarDay + ' · ' + (jieQi || '--');
                     }
                 }
             } catch (e) {}
@@ -609,14 +590,14 @@
                 today.setHours(0, 0, 0, 0);
                 
                 var holidays = [
-                    { name: "🎄 聖誕節", date: "2026-12-25" },
-                    { name: "🎁 聖誕節後周日", date: "2026-12-26" },
-                    { name: "🎆 元旦", date: "2027-01-01" },
-                    { name: "🧧 農曆年初一", date: "2027-02-06" },
-                    { name: "農曆年初三", date: "2027-02-08" },
-                    { name: "農曆年初四", date: "2027-02-09" },
-                    { name: "耶穌受難節", date: "2027-03-26" },
-                    { name: "復活節星期一", date: "2027-03-29" },
+                    { name: "🎄聖誕節", date: "2026-12-25" },
+                    { name: "🎁聖誕翌日", date: "2026-12-26" },
+                    { name: "🎆元旦", date: "2027-01-01" },
+                    { name: "🧧年初一", date: "2027-02-06" },
+                    { name: "年初三", date: "2027-02-08" },
+                    { name: "年初四", date: "2027-02-09" },
+                    { name: "受難節", date: "2027-03-26" },
+                    { name: "復活節", date: "2027-03-29" },
                     { name: "清明節", date: "2027-04-05" }
                 ];
 
@@ -639,8 +620,8 @@
                     var timeText = next.diffDays === 0 ? '🎅 就是今天！' : next.diffDays + ' 日後';
                     el.innerHTML = 
                         '<div style="display: flex; justify-content: space-between; align-items: center;">' +
-                            '<span style="font-size: 3vh; font-weight: 800; color: var(--sub-text);">下個假期: <span style="color: var(--accent-red); font-weight: 900;">' + next.name + '</span></span>' +
-                            '<span style="font-size: 3.5vh; font-weight: 900; color: var(--accent-yellow);">' + timeText + '</span>' +
+                            '<span style="font-size: 4.8vh; font-weight: 900; color: var(--accent-red); line-height: 1.05;">' + next.name + '</span>' +
+                            '<span style="font-size: 5.2vh; font-weight: 900; color: var(--accent-yellow); line-height: 1.05;">' + timeText + '</span>' +
                         '</div>';
                 }
             } catch (e) {}
@@ -721,11 +702,11 @@
                             if (dayItem) {
                                 var dStr = dayItem.forecastDate || '';
                                 var dateLabel = dStr.length === 8 ? (parseInt(dStr.slice(4,6), 10) + '/' + parseInt(dStr.slice(6,8), 10)) : '';
-                                var weekLabel = dayItem.week || '';
+                                var weekLabel = (dayItem.week || '').replace('星期', '週');
                                 var minT = (dayItem.forecastMintemp && dayItem.forecastMintemp.value !== undefined) ? dayItem.forecastMintemp.value : '--';
                                 var maxT = (dayItem.forecastMaxtemp && dayItem.forecastMaxtemp.value !== undefined) ? dayItem.forecastMaxtemp.value : '--';
                                 var iconId = dayItem.ForecastIcon || 50;
-                                var psrText = dayItem.PSR ? ('降雨 ' + dayItem.PSR) : '';
+                                var psrText = dayItem.PSR ? ('雨' + dayItem.PSR) : '';
 
                                 next3Html += 
                                     '<div class="forecast-card">' +
@@ -741,11 +722,6 @@
                         }
                         if (next3Html) {
                             document.getElementById('forecast-3day-list').innerHTML = next3Html;
-                        }
-
-                        var updEl = document.getElementById('wx-update-time');
-                        if (updEl) {
-                            updEl.textContent = pad2(now.getHours()) + ':' + pad2(now.getMinutes());
                         }
                     }
                 } catch (e) {}
@@ -833,7 +809,7 @@
                     if (json.status === 1 && json.data) {
                         var stationData = json.data['TML-HEO'];
                         if (!stationData) {
-                            container.innerHTML = '<div style="color: var(--sub-text); text-align: center; padding: 6px; font-size: 3vh;">暫無列車資料</div>';
+                            container.innerHTML = '<div style="color: var(--sub-text); text-align: center; font-size: 4.5vh;">暫無列車資料</div>';
                             return;
                         }
 
@@ -846,60 +822,4 @@
                         }
                         var upList = stationData.UP || [];
                         for (var j = 0; j < upList.length; j++) {
-                            allTrains.push({ dest: upList[j].dest, time: upList[j].time, defaultDest: '烏溪沙' });
-                        }
-                        
-                        allTrains.sort(function(a, b) {
-                            return new Date(a.time.replace(/-/g, '/')) - new Date(b.time.replace(/-/g, '/'));
-                        });
-                        var top4Trains = allTrains.slice(0, 4);
-
-                        var html = '<div class="mtr-grid-2x2">';
-                        for (var k = 0; k < 4; k++) {
-                            html += renderMtrCardCompact(top4Trains[k], destMap);
-                        }
-                        html += '</div>';
-                        
-                        container.innerHTML = html;
-                    }
-                } catch (e) {}
-            });
-        }
-
-        function renderMtrCardCompact(t, destMap) {
-            if (!t) {
-                return '<div class="mtr-card-compact" style="opacity: 0.35;"><span style="font-size: 2.8vh; color: var(--sub-text);">暫無班次</span></div>';
-            }
-            var destName = destMap[t.dest] || t.dest || t.defaultDest;
-            var trainTime = new Date(t.time.replace(/-/g, '/'));
-            var diffMin = Math.round((trainTime - new Date()) / 60000);
-            
-            var clockTime = pad2(trainTime.getHours()) + ':' + pad2(trainTime.getMinutes());
-            var timeText = diffMin <= 0 ? '即到' : diffMin + ' 分';
-            var destColor = (t.dest === 'WKS' || destName === '烏溪沙') ? 'var(--accent-blue)' : 'var(--accent-red)';
-
-            return '<div class="mtr-card-compact">' +
-                '<span style="font-size: 3.1vh; color: ' + destColor + '; font-weight: 900; line-height: 1.05;">往' + destName + '</span>' +
-                '<div style="font-size: 6.2vh; color: var(--accent-green); font-weight: 900; line-height: 1; margin: 1px 0;">' + timeText + '</div>' +
-                '<span style="font-size: 3.2vh; color: var(--accent-yellow); font-weight: 900; line-height: 1.05;">' + clockTime + '</span>' +
-            '</div>';
-        }
-
-        // 強制立即啟動，不等待任何外部事件
-        updateTime();
-        updateHolidayCountdown();
-        initSnowfall();
-        triggerBoboSpeech(false);
-        fetchWeather();
-        fetchMTR();
-
-        // 若外部農曆庫較慢載入，1.5 秒後再補刷一次農曆文字
-        setTimeout(updateTime, 1500);
-
-        setInterval(updateTime, 1000);
-        setInterval(fetchWeather, 300000); 
-        setInterval(fetchMTR, 15000);
-        setInterval(function() { triggerBoboSpeech(false); }, 600000);
-    </script>
-</body>
-</html>
+                            allTrains.push({ dest: upList[j].
